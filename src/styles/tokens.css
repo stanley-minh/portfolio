@@ -76,8 +76,6 @@
   --link: var(--ngoc); /* 13,7:1 */
   --label: var(--vang-kim); /* 9,6:1 */
   --rule: rgb(224 180 90 / 0.3);
-  --rail: var(--kem-mo);
-  --rail-hi: var(--dong);
   --mark: var(--kem-mo);
   --btn-bg: var(--ngoc);
   --btn-text: var(--nau-dam); /* 9,8:1 */

@@ -38,57 +38,7 @@
   margin-top: 48px;
 }
 
-.rail {
-  position: relative;
-}
-
-/* La perle : sa position verticale vient de --progress (0 à 1), écrite par useScrollProgress. */
-.pearl {
-  position: absolute;
-  left: 17px;
-  top: calc(var(--progress, 0) * 100%);
-  z-index: 2;
-  width: 22px;
-  height: 22px;
-  margin-top: -11px;
-  border-radius: 50%;
-  /* Mêmes tokens que la grande perle du Hero : soleil le jour, lune la nuit. */
-  background: radial-gradient(
-    circle at 35% 35%,
-    var(--pearl-shine) 0 18%,
-    var(--pearl-core) 42%,
-    var(--pearl-edge) 100%
-  );
-  border: 2px solid var(--pearl-rim);
-  /* Elle grossit un peu à mesure qu'on avance : l'objectif se rapproche.
-     --progress va de 0 (haut du parcours) à 1 (bas). */
-  transform: scale(calc(0.9 + var(--progress, 0) * 0.3));
-  box-shadow: 0 0 calc(4px + 8px * var(--pearl-glow-strength)) var(--pearl-glow);
-  animation: rail-pearl-breathe 3.5s ease-in-out infinite;
-  transition: border-color 0.6s ease;
-  pointer-events: none;
-}
-
-/* Le halo respire, plus fort la nuit (--pearl-glow-strength = 1). */
-@keyframes rail-pearl-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 calc(4px + 6px * var(--pearl-glow-strength)) 0 var(--pearl-glow);
-  }
-  50% {
-    box-shadow: 0 0 calc(8px + 14px * var(--pearl-glow-strength)) calc(2px * var(--pearl-glow-strength)) var(--pearl-glow);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pearl {
-    animation: none;
-  }
-}
-
 .steps {
-  position: relative;
-  z-index: 1;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -100,50 +50,35 @@
   gap: 20px;
 }
 
-.marker {
-  position: relative;
+/* La lanterne (40 × 56 px) centrée dans sa colonne de 56 px, à hauteur du titre de l'étape. */
+.lantern {
+  display: flex;
+  justify-content: center;
+  padding-top: 4px;
 }
 
-/* Le segment de rail s'étire sur toute la hauteur de l'étape (preserveAspectRatio="none"),
-   et vector-effect garde une épaisseur de trait constante malgré l'étirement. */
-.segment {
-  position: absolute;
-  top: 0;
-  left: 8px;
-  width: 40px;
-  height: 100%;
+/* En cours : le halo de la lanterne grandit et diminue, comme une flamme qui vacille.
+   drop-shadow (et non box-shadow) : l'ombre suit la forme de la lanterne, pas un rectangle. */
+.flicker {
+  animation: lantern-flicker 2.8s ease-in-out infinite;
 }
 
-.segment path {
-  fill: none;
+@keyframes lantern-flicker {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--vang-mai) 35%, transparent));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px color-mix(in srgb, var(--vang-mai) 70%, transparent));
+  }
 }
 
-.steel {
-  stroke: var(--rail);
-  stroke-width: 7;
-}
-
-.scales {
-  stroke: var(--rail-hi);
-  stroke-width: 2.5;
-  stroke-dasharray: 5 5;
-}
-
-.dashed {
-  stroke: var(--rail);
-  stroke-width: 3;
-  stroke-dasharray: 8 7;
-}
-
-/* Pastille ronde de la couleur du fond, pour que le rail passe « derrière » le lotus. */
-.badge {
-  position: relative;
-  display: block;
-  width: 48px;
-  height: 48px;
-  margin: 4px 0 0 4px;
-  border-radius: 50%;
-  background: var(--bg);
+/* Animations réduites (réglage du système) : un halo fixe, la flamme reste visible. */
+@media (prefers-reduced-motion: reduce) {
+  .flicker {
+    animation: none;
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--vang-mai) 50%, transparent));
+  }
 }
 
 .body {
