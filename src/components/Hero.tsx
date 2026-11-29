@@ -1,12 +1,11 @@
 import { ALTERNANCE, IDENTITY } from '../data/site';
-import { DragonBranch } from './DragonBranch';
 import { ArrowDownIcon, MailIcon } from './Icons';
 import styles from './Hero.module.css';
 
 /**
  * Le haut de page : salutation, nom, présentation, accroche, deux actions.
- * Le texte reste à gauche, lisible tout de suite ; la branche-dragon à
- * droite n'est que décorative.
+ * Le texte reste à gauche, lisible tout de suite ; à droite, on voit
+ * le lotus 3D du fond (décoratif, voir <Lotus3D />).
  */
 export function Hero() {
   return (
@@ -56,9 +55,7 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div className={styles.branch}>
-          <DragonBranch />
-        </div>
+        {/* Colonne de droite volontairement vide : le lotus 3D, en fond, s'y affiche. */}
       </div>
     </section>
   );

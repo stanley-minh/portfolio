@@ -1,73 +1,61 @@
 import { useRef } from 'react';
 import { STATUS_LABEL, STEPS, type Step, type StepStatus } from '../data/parcours';
 import { useActiveStep } from '../hooks/useActiveStep';
-import { useScrollProgress } from '../hooks/useScrollProgress';
-import { LotusIcon, type LotusId } from './LotusSymbols';
+import { LanternIcon, LanternSymbols, type LanternId } from './LanternSymbols';
 import { TetCalendar } from './TetCalendar';
 import styles from './Parcours.module.css';
 
-/** Chaque statut a sa propre forme de lotus. */
-const MARKER: Record<StepStatus, LotusId> = {
-  done: 'lotus',
-  now: 'lotus-opening',
-  objective: 'lotus-bud',
+/** Chaque statut a sa propre forme de lanterne. */
+const MARKER: Record<StepStatus, LanternId> = {
+  done: 'lantern',
+  now: 'lantern-lighting',
+  objective: 'lantern-unlit',
 };
-
-/** La même courbe en S pour chaque étape : mises bout à bout, elles forment le corps du dragon. */
-const S_CURVE = 'M20,0 C36,25 36,25 20,50 C4,75 4,75 20,100';
 
 /**
  * Le parcours, lisible de haut en bas comme une simple liste.
- * Autour, deux aides visuelles (masquées aux lecteurs d'écran, qui ont déjà
- * tout dans le texte) :
- *  - la perle dorée descend le long du rail pendant la lecture ;
- *  - le calendrier de Tết, collant, affiche l'étape en cours de lecture.
+ * Chaque étape est marquée d'une lanterne : allumée, qui s'allume ou éteinte.
+ * À côté, le calendrier de Tết, collant, affiche l'étape en cours de lecture
+ * (aide visuelle masquée aux lecteurs d'écran, qui ont déjà tout dans le texte).
  */
 export function Parcours() {
   const listRef = useRef<HTMLOListElement>(null);
-  const pearlRef = useRef<HTMLDivElement>(null);
   const active = useActiveStep(listRef);
-
-  // On écrit directement une variable CSS : aucun re-rendu React pendant le scroll.
-  useScrollProgress(listRef, (progress) => {
-    pearlRef.current?.style.setProperty('--progress', String(progress));
-  });
 
   return (
     <section id="parcours" className={styles.section} aria-labelledby="parcours-title">
+      {/* Les lanternes ne servent que dans cette section : leurs motifs y sont définis, une seule fois. */}
+      <LanternSymbols />
       <div className="wrap">
         <h2 id="parcours-title" className={styles.title}>
           Parcours
         </h2>
         <p className={styles.intro}>
-          De la Martinique au développement web, et la suite. Chaque lotus ouvert est une étape franchie, chaque bourgeon
-          un objectif.
+          De la Martinique au développement web, et la suite. Chaque lanterne allumée est une étape franchie, chaque
+          lanterne éteinte un objectif.
         </p>
 
         <ul className={styles.legend} aria-label="Légende">
           <li>
-            <LotusIcon id="lotus" size={32} />
-            Lotus ouvert&nbsp;: terminé
+            <LanternIcon id="lantern" size={36} />
+            Lanterne allumée&nbsp;: terminé
           </li>
           <li>
-            <LotusIcon id="lotus-opening" size={32} />
-            Lotus qui s'ouvre&nbsp;: en cours
+            <LanternIcon id="lantern-lighting" size={36} />
+            Lanterne qui s'allume&nbsp;: en cours
           </li>
           <li>
-            <LotusIcon id="lotus-bud" size={32} />
-            Bourgeon&nbsp;: objectif
+            <LanternIcon id="lantern-unlit" size={36} />
+            Lanterne éteinte&nbsp;: objectif
           </li>
         </ul>
 
         <div className={styles.layout}>
-          <div className={styles.rail}>
-            <div ref={pearlRef} className={styles.pearl} aria-hidden="true" />
-            <ol ref={listRef} className={styles.steps}>
-              {STEPS.map((step, index) => (
-                <StepItem key={step.title} step={step} index={index} />
-              ))}
-            </ol>
-          </div>
+          <ol ref={listRef} className={styles.steps}>
+            {STEPS.map((step, index) => (
+              <StepItem key={step.title} step={step} index={index} />
+            ))}
+          </ol>
           <TetCalendar step={STEPS[active]} number={active + 1} />
         </div>
       </div>
@@ -76,25 +64,12 @@ export function Parcours() {
 }
 
 function StepItem({ step, index }: { step: Step; index: number }) {
-  const isObjective = step.status === 'objective';
   return (
     <li data-step={index} className={styles.step}>
-      <div className={styles.marker} aria-hidden="true">
-        <svg viewBox="0 0 40 100" preserveAspectRatio="none" className={styles.segment}>
-          {isObjective ? (
-            // Objectif : le chemin n'est pas encore tracé, il est en pointillé.
-            <path d={S_CURVE} className={styles.dashed} vectorEffect="non-scaling-stroke" />
-          ) : (
-            <>
-              <path d={S_CURVE} className={styles.steel} vectorEffect="non-scaling-stroke" />
-              <path d={S_CURVE} className={styles.scales} vectorEffect="non-scaling-stroke" />
-            </>
-          )}
-        </svg>
-        <span className={styles.badge}>
-          <LotusIcon id={MARKER[step.status]} size={48} />
-        </span>
-      </div>
+      {/* L'étape en cours : sa lanterne vacille doucement, comme une bougie qu'on vient d'allumer. */}
+      <span className={`${styles.lantern} ${step.status === 'now' ? styles.flicker : ''}`} aria-hidden="true">
+        <LanternIcon id={MARKER[step.status]} size={56} />
+      </span>
 
       <div className={styles.body}>
         <div className={styles.meta}>

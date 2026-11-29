@@ -1,0 +1,10 @@
+/* Fixé derrière tout le site : le contenu (z-index 1) défile par-dessus. */
+.canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none; /* les clics traversent jusqu'au contenu */
+}

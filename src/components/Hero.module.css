@@ -1,7 +1,7 @@
 .hero {
-  background: var(--do-li-xi);
-  color: var(--suong); /* 5,7:1 sur le rouge */
-  overflow: hidden; /* la branche déborde volontairement à droite */
+  /* Voile laqué à gauche (sous le texte), transparent à droite (le lotus 3D apparaît). */
+  background: linear-gradient(90deg, rgb(13 3 3 / 0.92) 0%, rgb(13 3 3 / 0.7) 40%, rgb(13 3 3 / 0) 68%);
+  color: var(--kem); /* 17:1 sur le voile */
 }
 
 .grid {
@@ -11,7 +11,7 @@
   grid-template-rows: auto 1fr;
   gap: 24px;
   align-items: center;
-  min-height: 640px;
+  min-height: calc(100svh - var(--header-h)); /* le Hero remplit l'écran : la fleur s'y montre en entier */
   padding-block: 56px;
 }
 
@@ -117,7 +117,7 @@
   letter-spacing: 0.4em;
   /* letter-spacing ajoute aussi un espace après la dernière lettre : on le compense pour rester centré. */
   margin-right: -0.4em;
-  color: var(--suong); /* 5,7:1 sur le rouge */
+  color: var(--suong); /* 16:1 sur le voile laqué */
 }
 
 .aliasTag::before,
@@ -166,7 +166,7 @@
   padding: 14px 20px 14px 16px;
   border: 1px solid var(--ngoc);
   border-radius: var(--radius);
-  background: rgb(0 0 0 / 0.14);
+  background: rgb(0 0 0 / 0.35);
 }
 
 .availabilityTitle {
@@ -226,114 +226,9 @@
   color: var(--suong);
 }
 
-/* Sur le rouge (identique dans les deux thèmes), le voile du survol est blanc, pas rouge. */
+/* Sur le voile sombre, le survol éclaircit légèrement le bouton. */
 .secondary:hover {
   background: rgb(255 255 255 / 0.12);
-}
-
-.branchSvg {
-  width: 100%;
-  height: auto;
-  overflow: visible; /* le corps du dragon entre depuis le bord de l'écran */
-}
-
-/* ---------- La perle du dragon (DragonBranch) ---------- */
-
-/* transform-box: fill-box → l'origine « center » est le centre de l'élément lui-même,
-   pas celui du SVG entier (comportement par défaut en SVG). */
-.pearlFloat,
-.pearlHalo,
-.pearlRing {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* Elle flotte doucement devant le dragon. */
-.pearlFloat {
-  animation: pearl-float 6s ease-in-out infinite;
-}
-
-/* Le halo respire ; son intensité dépend du thème (--pearl-glow-strength). */
-.pearlHalo {
-  opacity: var(--pearl-glow-strength);
-  animation: pearl-breathe 4s ease-in-out infinite;
-  transition: opacity 0.6s ease;
-}
-
-/* Le cercle pointillé tourne lentement, comme une orbite. */
-.pearlRing {
-  stroke: var(--pearl-edge);
-  animation: pearl-orbit 30s linear infinite;
-  transition: stroke 0.6s ease;
-}
-
-.pearlBody {
-  stroke: var(--pearl-rim);
-  transition: stroke 0.6s ease;
-}
-
-.pearlShine {
-  fill: var(--pearl-shine);
-  transition: fill 0.6s ease;
-}
-
-/* Les trois arcs de rayonnement scintillent en décalé avec le halo. */
-.pearlRays {
-  stroke: var(--pearl-edge);
-  animation: pearl-twinkle 4s ease-in-out infinite;
-  transition: stroke 0.6s ease;
-}
-
-/* Bascule de thème en fondu : les couleurs des dégradés changent en douceur. */
-.pearlStop {
-  transition: stop-color 0.6s ease;
-}
-
-@keyframes pearl-float {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes pearl-breathe {
-  0%,
-  100% {
-    transform: scale(0.88);
-    opacity: calc(var(--pearl-glow-strength) * 0.7);
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: var(--pearl-glow-strength);
-  }
-}
-
-@keyframes pearl-orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes pearl-twinkle {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.45;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pearlFloat,
-  .pearlHalo,
-  .pearlRing,
-  .pearlRays {
-    animation: none;
-  }
 }
 
 @media (max-width: 860px) {
@@ -347,8 +242,8 @@
     font-size: 1.375rem;
   }
 
-  .branch {
-    max-width: 320px;
-    margin-left: auto;
+  /* Sur mobile, le texte occupe toute la largeur : le voile couvre tout, du bas vers le haut. */
+  .hero {
+    background: linear-gradient(0deg, rgb(13 3 3 / 0.94) 35%, rgb(13 3 3 / 0.55) 75%, rgb(13 3 3 / 0.2));
   }
 }
