@@ -63,6 +63,31 @@ a {
   outline-color: var(--suong);
 }
 
+/*
+  Le lotus 3D (<Lotus3D />) est un canvas fixé derrière le site (z-index 0).
+  Le contenu passe au-dessus ; chaque section après le Hero reçoit un voile laqué
+  pour que le texte reste lisible, et des « fenêtres » vides laissent voir la fleur.
+*/
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+main > section:not(#haut) {
+  background: var(--veil);
+}
+
+.lotus-window {
+  height: 38vh;
+}
+
+@media (max-width: 860px) {
+  .lotus-window {
+    height: 24vh;
+  }
+}
+
 /* Les ancres arrivent sous l'en-tête collant au lieu d'être cachées dessous. */
 section[id],
 main[id] {

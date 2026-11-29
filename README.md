@@ -11,7 +11,7 @@
 # Portfolio · Stanley Coute (Phước Lan)
 
 Portfolio de développeur web full-stack en formation : parcours, projets et contact.
-Thème « Rồng Mai » : un dragon de métal qui se couvre de lotus, en rouge et or.
+Thème « Sen Đêm » (lotus de nuit) : un lotus réaliste en 3D (Three.js), or et rouge lì xì, posé sur un étang laqué éclairé de lanternes. La caméra tourne autour de la fleur au fil du défilement.
 
 **En ligne : https://stanley-minh.github.io/portfolio/**
 
@@ -21,12 +21,14 @@ Thème « Rồng Mai » : un dragon de métal qui se couvre de lotus, en rouge e
   <img alt="React 19" src="https://img.shields.io/badge/React_19-B3261E?style=for-the-badge&logo=react&logoColor=FFD873">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-B3261E?style=for-the-badge&logo=typescript&logoColor=FFD873">
   <img alt="Vite" src="https://img.shields.io/badge/Vite-B3261E?style=for-the-badge&logo=vite&logoColor=FFD873">
+  <img alt="Three.js" src="https://img.shields.io/badge/Three.js-B3261E?style=for-the-badge&logo=threedotjs&logoColor=FFD873">
   <img alt="GSAP" src="https://img.shields.io/badge/GSAP-B3261E?style=for-the-badge&logo=gsap&logoColor=FFD873">
 </p>
 
 
 - [Vite](https://vite.dev) + [React 19](https://react.dev) + TypeScript
-- [GSAP](https://gsap.com) pour l'animation d'entrée et la transition entre pages
+- [Three.js](https://threejs.org) pour le lotus 3D du fond (géométrie, textures et eau générées par le code)
+- [GSAP](https://gsap.com) pour la transition entre pages
 - [Lenis](https://lenis.darkroom.engineering) pour le défilement doux
 - Polices auto-hébergées avec [Fontsource](https://fontsource.org) (Archivo, Be Vietnam Pro)
 
@@ -45,9 +47,10 @@ npm run lint     # analyse du code (oxlint)
 ## Accessibilité
 
 - Lisible au clavier : lien « Aller au contenu », focus visible, focus déplacé sur le titre à chaque changement de page.
-- Contrastes conformes WCAG AA, en thème clair comme en thème sombre.
+- Contrastes conformes WCAG AA : le texte est posé sur un voile laqué opaque à 88-90 %, jamais directement sur la scène 3D.
+- Le lotus 3D est décoratif (`aria-hidden`) : tout le contenu reste dans le HTML. Sans WebGL, le fond laqué simple s'affiche.
 - Les statuts du parcours sont donnés par une forme et un mot, jamais par la couleur seule.
-- Le réglage système « réduire les animations » coupe le défilement doux, l'animation d'entrée et le rideau.
+- Le réglage système « réduire les animations » coupe le défilement doux, le rideau et l'animation du lotus (image fixe, mise à jour au défilement).
 - Sans JavaScript, un bloc `<noscript>` d'[index.html](index.html) donne l'essentiel : nom, recherche d'alternance, contact et CV.
 - Une adresse inconnue mène à [public/404.html](public/404.html), servie par GitHub Pages.
 

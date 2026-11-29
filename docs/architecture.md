@@ -1,17 +1,17 @@
-# Architecture du portfolio « Rồng Mai »
+# Architecture du portfolio « Sen Đêm »
 
-Vite + React 19 + TypeScript. GSAP pour les deux animations orchestrées, Lenis pour le défilement doux. Pas de routeur externe : un mini-routeur par hash suffit pour deux pages.
+Vite + React 19 + TypeScript. Three.js pour le lotus 3D du fond, GSAP pour le rideau, Lenis pour le défilement doux. Pas de routeur externe : un mini-routeur par hash suffit pour deux pages.
 
 ## Arborescence
 
 ```
-index.html                  Thème appliqué avant le premier affichage (script inline)
+index.html                  Métadonnées, aperçu social, bloc <noscript>
 public/
   favicon.svg               Rosace de lotus
   cv.pdf                    À ajouter : le lien « Télécharger le CV » pointe ici
 src/
   main.tsx                  Polices, styles globaux, montage de <App />
-  App.tsx                   Routes, thème, transition du rideau, Lenis
+  App.tsx                   Routes, transition du rideau, Lenis, lotus 3D (chargé à part)
   styles/
     tokens.css              Couleurs (primitives puis rôles), polices, mesures
     global.css              Reset, liens, focus, boutons, utilitaires
@@ -20,7 +20,6 @@ src/
     site.ts                 Contact et projet Expense Tracker (contenu uniquement)
   hooks/
     usePrefersReducedMotion.ts   Le réglage « réduire les animations » du système
-    useTheme.ts                  Thème clair / sombre, mémorisé
     useRoute.ts                  Mini-routeur : accueil ou étude de cas
     useActiveStep.ts             Étape au milieu de l'écran (IntersectionObserver)
     useScrollProgress.ts         Progression de lecture 0 → 1 (la perle)
@@ -30,13 +29,19 @@ src/
     LotusSymbols.tsx        Les motifs de lotus (définis une fois, réutilisés)
     Header.tsx              En-tête collant
     Hero.tsx                Haut de page
-    DragonBranch.tsx        Branche-dragon + animation d'entrée (GSAP)
     Parcours.tsx            Liste des étapes, rail, perle
     TetCalendar.tsx         Calendrier de Tết collant
     Projects.tsx            Carte du projet
     Contact.tsx             Enveloppe lì xì et liens
     Footer.tsx              Pied de page
-    Shutter.tsx             Rideau de fer entre deux pages (GSAP)
+    Shutter.tsx             Rideau de laque entre deux pages (GSAP)
+    Lotus3D/                Le lotus 3D du fond (Three.js), chargé par import dynamique
+      Lotus3D.tsx           Composant : canvas fixe, caméra pilotée par le scroll
+      scene.ts              Scène : lumières, matériaux, fleur, eau, lanternes, halo
+      geometry.ts           Formes : pétale (surface paramétrée), réceptacle, étamines, feuilles
+      textures.ts           Textures dessinées par code : pétale, feuille, bruit
+      lanterns.ts           Lanternes en papier au-dessus de l'étang
+      config.ts / themes.ts Couleurs (palette par défaut + thème « Saigon » du site)
   pages/
     Home.tsx                Accueil
     CaseStudy.tsx           Étude de cas Expense Tracker
@@ -45,8 +50,10 @@ src/
 ## Principes
 
 - **Contenu séparé de l'affichage** : on modifie un texte dans `data/`, jamais dans un composant.
-- **Deux niveaux de tokens** : les composants utilisent des rôles (`--heading`, `--link`…), jamais une couleur brute. Le thème sombre ne fait que réaffecter ces rôles.
-- **Accessibilité** : un statut est toujours dit par une forme ET un mot ; liens soulignés ; focus visible ; décor en `aria-hidden` ; focus déplacé sur le titre à chaque changement de page ; mouvement réduit respecté (pas de Lenis, pas d'intro, pas de rideau).
+- **Deux niveaux de tokens** : les composants utilisent des rôles (`--heading`, `--link`…), jamais une couleur brute. Un seul thème, la nuit laquée : changer la palette = modifier `tokens.css`.
+- **Le lotus 3D est un décor** : canvas fixe derrière le contenu (`z-index` 0), `aria-hidden`. Les sections après le Hero ont un voile (`--veil`) pour la lisibilité ; des « fenêtres » vides (`.lotus-window`) laissent voir la fleur entre deux sections.
+- **Performance** : three.js est chargé à part (`React.lazy`), le texte s'affiche d'abord. Petit écran ou petite machine : qualité « low » (sans ombres, reflet allégé).
+- **Accessibilité** : un statut est toujours dit par une forme ET un mot ; liens soulignés ; focus visible ; décor en `aria-hidden` ; focus déplacé sur le titre à chaque changement de page ; mouvement réduit respecté (pas de Lenis, pas de rideau, lotus en image fixe).
 - **Performance du scroll** : l'étape active passe par un IntersectionObserver ; la perle écrit une variable CSS sans re-rendu React.
 
 ## Scripts

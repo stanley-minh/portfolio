@@ -1,11 +1,12 @@
 /**
- * Design tokens « Rồng Mai » : le dragon de métal et la fleur de mai.
+ * Design tokens « Sen Đêm » (lotus de nuit) : laque rouge-noir, or et rouge lì xì,
+ * autour du lotus 3D qui sert de fond à tout le site.
  *
  * Deux niveaux :
  *  1. Les primitives : les couleurs brutes, nommées d'après la palette.
  *     On ne les utilise presque jamais directement dans les composants.
  *  2. Les tokens sémantiques : le RÔLE d'une couleur (fond, texte, lien…).
- *     Ce sont eux qui changent entre le thème clair et le thème sombre.
+ *     Les composants n'utilisent qu'eux : changer la palette = modifier ce fichier.
  *
  * Contrastes vérifiés (WCAG) : voir les commentaires à côté de chaque rôle.
  */
@@ -36,11 +37,16 @@
   --suong: #eef0f2;
   --trang: #ffffff;
 
-  /* Rideau de fer (décor uniquement) */
-  --rideau-1: #6b7178;
-  --rideau-2: #8a9097;
-  --rideau-3: #a3a9b0;
-  --rideau-bas: #3a3e44;
+  /* Nuit laquée : le fond du lotus 3D et le texte crème posé dessus */
+  --laque: #0d0303;
+  --kem: #f5ecdc;
+  --kem-mo: #d9c9ae;
+
+  /* Rideau de laque rouge (décor uniquement) */
+  --rideau-1: #8e1c16;
+  --rideau-2: #a0221b;
+  --rideau-3: #c08a2e;
+  --rideau-bas: #5f100c;
 
   /* Typographie */
   --font-display: 'Archivo Variable', system-ui, sans-serif;
@@ -55,55 +61,29 @@
   --radius-pill: 999px; /* bords entièrement arrondis : réservé aux éléments cliquables */
 }
 
-/* ---------- 2. Sémantique : thème clair (par défaut) ---------- */
-:root,
-:root[data-theme='light'] {
-  color-scheme: light;
-  --bg: var(--suong);
-  --surface: var(--trang);
-  --text: var(--than-chi); /* 13,1:1 sur --bg */
-  --muted: var(--thep); /* 5,2:1 sur --bg */
-  --heading: var(--do-li-xi); /* 5,7:1 sur --bg */
-  --link: var(--dong); /* 6,0:1 sur --bg */
-  --label: var(--do-li-xi); /* 6,5:1 sur --surface : libellés d'accent (dt des cartes) */
-  --rule: var(--bac);
-  --rail: var(--thep);
-  --rail-hi: var(--bac);
-  --mark: var(--thep);
-  --btn-bg: var(--than-chi);
-  --btn-text: var(--suong);
-  --done-bg: var(--than-chi);
-  --done-text: var(--suong);
-  --nav-hover: rgb(179 38 30 / 0.08); /* voile rouge très léger sous un lien survolé */
-
-  /* La perle du dragon, le jour : un soleil d'or chaud, halo discret. */
-  --pearl-shine: var(--ngoc-reflet);
-  --pearl-core: var(--ngoc);
-  --pearl-edge: var(--vang-mai);
-  --pearl-rim: var(--dong);
-  --pearl-glow: rgb(242 176 30 / 0.5);
-  --pearl-glow-strength: 0.55; /* 0 = pas de halo, 1 = halo maximal */
-}
-
-/* ---------- 2 bis. Sémantique : thème sombre ---------- */
-:root[data-theme='dark'] {
+/* ---------- 2. Sémantique : la nuit laquée (thème unique) ----------
+   Le lotus 3D est une scène de nuit : le site n'a plus de thème clair.
+   Les contrastes sont mesurés sur --bg ; --surface et --veil sont assez opaques
+   (88 à 90 %) pour que le texte reste lisible même devant un pétale éclairé. */
+:root {
   color-scheme: dark;
-  --bg: var(--than-chi);
-  --surface: var(--tam-thep);
-  --text: var(--suong); /* 13,1:1 */
-  --muted: var(--bac); /* 9,1:1 */
-  --heading: var(--vang-dat); /* 4,9:1, réservé aux grands titres */
-  --link: var(--vang-kim); /* 7,8:1 */
-  --label: var(--vang-kim); /* 6,7:1 sur --surface (--heading n'y fait que 4,2:1) */
-  --rule: var(--thep);
-  --rail: var(--bac);
-  --rail-hi: var(--thep);
-  --mark: var(--bac);
-  --btn-bg: var(--vang-kim);
-  --btn-text: var(--than-chi);
-  --done-bg: var(--suong);
-  --done-text: var(--than-chi);
-  --nav-hover: rgb(224 180 90 / 0.14); /* voile or sous un lien survolé */
+  --bg: var(--laque);
+  --surface: rgb(30 10 8 / 0.9);
+  --veil: rgb(13 3 3 / 0.88); /* voile des sections posées sur le lotus */
+  --text: var(--kem); /* 17,0:1 */
+  --muted: var(--kem-mo); /* 12,0:1 */
+  --heading: var(--vang-kim); /* 9,6:1 */
+  --link: var(--ngoc); /* 13,7:1 */
+  --label: var(--vang-kim); /* 9,6:1 */
+  --rule: rgb(224 180 90 / 0.3);
+  --rail: var(--kem-mo);
+  --rail-hi: var(--dong);
+  --mark: var(--kem-mo);
+  --btn-bg: var(--ngoc);
+  --btn-text: var(--nau-dam); /* 9,8:1 */
+  --done-bg: var(--kem);
+  --done-text: var(--nau-dam);
+  --nav-hover: rgb(255 216 115 / 0.14); /* voile or sous un lien survolé */
 
   /* La perle, la nuit : elle devient la lune (« chầu nguyệt »), pâle et rayonnante. */
   --pearl-shine: var(--trang);

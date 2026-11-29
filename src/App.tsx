@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type MouseEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, type MouseEvent } from 'react';
 import { ReactLenis, useLenis } from 'lenis/react';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
@@ -6,9 +6,14 @@ import { LotusSymbols } from './components/LotusSymbols';
 import { Shutter, type ShutterHandle } from './components/Shutter';
 import { usePrefersReducedMotion } from './hooks/usePrefersReducedMotion';
 import { useRoute, type Route } from './hooks/useRoute';
-import { useTheme } from './hooks/useTheme';
 import { CaseStudy } from './pages/CaseStudy';
 import { Home } from './pages/Home';
+
+/**
+ * Le lotus 3D est chargé À PART (import dynamique) : three.js pèse lourd, et le texte
+ * doit s'afficher tout de suite. La scène arrive juste après, en fond.
+ */
+const Lotus3D = lazy(() => import('./components/Lotus3D/Lotus3D').then((m) => ({ default: m.Lotus3D })));
 
 /** Inscription vietnamienne sur le papier du rideau, selon la destination. */
 const SIGN: Record<Route, string> = {
@@ -34,7 +39,6 @@ function sectionFromHash(): HTMLElement | null {
 
 export default function App() {
   const { route, navigate } = useRoute();
-  const { theme, toggleTheme } = useTheme();
   const reduced = usePrefersReducedMotion();
   const lenis = useLenis(); // undefined si Lenis n'est pas actif (mouvement réduit)
   const shutterRef = useRef<ShutterHandle>(null);
@@ -124,14 +128,16 @@ export default function App() {
     <>
       {/* Défilement doux, coupé si le visiteur préfère moins d'animations. */}
       {!reduced && <ReactLenis root options={{ lerp: 0.12 }} />}
+      {/* Le lotus 3D, fixé derrière tout le site (décoratif). */}
+      <Suspense fallback={null}>
+        <Lotus3D />
+      </Suspense>
       <LotusSymbols />
       <a href="#contenu" className="skip-link" onClick={skipToContent}>
         Aller au contenu
       </a>
       <Header
         isHome={route === 'home'}
-        theme={theme}
-        onToggleTheme={toggleTheme}
         onGoHome={() => go('home')}
         onBack={() => go('home', 'projets')}
       />

@@ -8,7 +8,7 @@
       name="description"
       content="Stanley Coute, alias Phước Lan, développeur web full-stack en formation, en recherche d'alternance DWWM à Toulouse : parcours, projets et contact."
     />
-    <meta name="theme-color" content="#B3261E" />
+    <meta name="theme-color" content="#0D0303" />
     <title>Stanley Coute (Phước Lan) · Développeur web full-stack</title>
     <link rel="canonical" href="https://stanley-minh.github.io/portfolio/" />
 
@@ -32,22 +32,6 @@
     <meta property="og:image:alt" content="Stanley Coute, alias Phước Lan, développeur web full-stack en formation. Bannière rouge et or avec un dragon couvert de lotus." />
     <!-- X (Twitter) lit les balises og:*, mais il lui faut ce réglage pour afficher la grande image. -->
     <meta name="twitter:card" content="summary_large_image" />
-    <!--
-      Applique le thème AVANT le premier affichage.
-      Sans ce script, React démarre après le premier rendu du navigateur :
-      un visiteur en thème sombre verrait un éclair de fond clair.
-    -->
-    <script>
-      (function () {
-        var theme = 'light';
-        try {
-          var saved = localStorage.getItem('theme');
-          if (saved === 'light' || saved === 'dark') theme = saved;
-          else if (window.matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-        } catch (e) {}
-        document.documentElement.dataset.theme = theme;
-      })();
-    </script>
   </head>
   <body>
     <!--

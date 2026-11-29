@@ -114,29 +114,19 @@
 
 /* L'icône de thème fait un demi-tour au survol (soleil ↔ lune).
    La taille et le mouvement des autres icônes sont dans global.css (classe .icon). */
-.theme svg {
-  transition: transform 0.5s ease;
-}
-
-.theme:hover svg {
-  transform: rotate(180deg);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .brandIcon,
-  .theme svg {
+  .brandIcon {
     transition: none;
   }
 
-  .brand:hover .brandIcon,
-  .theme:hover svg {
+  .brand:hover .brandIcon {
     transform: none;
   }
 }
 
 /*
   Sur mobile, l'en-tête tient sur UNE ligne : le nom, puis des boutons réduits à leur icône
-  (retour, thème, CV). Leur texte reste dans le bouton, masqué à l'écran comme .sr-only :
+  (retour, CV). Leur texte reste dans le bouton, masqué à l'écran comme .sr-only :
   c'est lui qui donne son nom au bouton pour les lecteurs d'écran.
   Les ancres (Parcours, Projets, Contact) disparaissent : on y arrive en défilant.
   La hauteur de la barre (--header-h) passe à 60 px dans global.css.
