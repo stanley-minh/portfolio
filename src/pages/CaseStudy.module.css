@@ -52,6 +52,31 @@
   padding-left: 24px;
 }
 
+.gallery {
+  display: grid;
+  gap: 40px;
+  margin-top: 24px;
+}
+
+.figure {
+  margin: 0; /* <figure> a 40px de marge par défaut dans les navigateurs */
+}
+
+.screenshot {
+  width: 100%;
+  height: auto; /* width/height du HTML réservent la place, height: auto garde les proportions */
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface); /* visible le temps du chargement, à la place d'un trou */
+}
+
+.caption {
+  margin-top: 12px;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;

@@ -2,6 +2,20 @@
  * Contenu du site hors parcours : identité, contact et projet.
  */
 
+/*
+ * Captures importées (et non posées dans public/) : Vite ajoute un hash au nom
+ * (le navigateur ne garde jamais une ancienne version en cache), le préfixe
+ * /portfolio/ de GitHub Pages, et le build échoue si un fichier manque.
+ */
+import entry800 from '../assets/expense-tracker/entry-800.webp';
+import entry1600 from '../assets/expense-tracker/entry-1600.webp';
+import login800 from '../assets/expense-tracker/login-800.webp';
+import login1600 from '../assets/expense-tracker/login-1600.webp';
+import participants800 from '../assets/expense-tracker/participants-800.webp';
+import participants1600 from '../assets/expense-tracker/participants-1600.webp';
+import recap800 from '../assets/expense-tracker/recap-800.webp';
+import recap1600 from '../assets/expense-tracker/recap-1600.webp';
+
 /** L'identité affichée sur le site. Un seul endroit à modifier. */
 export const IDENTITY = {
   /** Nom officiel : celui du CV et de LinkedIn, que le recruteur doit retrouver. */
@@ -38,6 +52,28 @@ export function prettyUrl(url: string): string {
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '');
 }
 
+/**
+ * Une capture d'écran en deux largeurs : le navigateur télécharge celle qui
+ * convient à l'écran (attribut srcset), pas l'image la plus lourde partout.
+ */
+export interface Screenshot {
+  /** 800 px de large : écrans standards et mobiles. */
+  src800: string;
+  /** 1600 px de large : écrans haute densité (Retina : 2 pixels physiques par pixel CSS). */
+  src1600: string;
+  /** Ce que montre l'image, lu à la place de l'image par un lecteur d'écran. */
+  alt: string;
+  /** Ce qu'il faut y remarquer, affiché sous l'image pour tout le monde. */
+  caption: string;
+}
+
+/**
+ * Taille commune à toutes les captures (même fenêtre de navigateur).
+ * Passée en width/height à <img> : le navigateur réserve la place avant le
+ * chargement, la page ne « saute » pas quand l'image arrive (CLS).
+ */
+export const SCREENSHOT_SIZE = { width: 1600, height: 1009 } as const;
+
 export interface Project {
   slug: string;
   title: string;
@@ -56,6 +92,8 @@ export interface Project {
     learned: string[];
     /** Où en est le projet : un résultat honnête vaut mieux que pas de résultat. */
     status: string;
+    /** Captures de l'application, dans l'ordre d'affichage. */
+    screenshots: Screenshot[];
   };
 }
 
@@ -87,5 +125,33 @@ export const EXPENSE_TRACKER: Project = {
     ],
     status:
       "Un prototype qui fonctionne de bout en bout (comptes, saisie, récapitulatif, validation des paiements), mais pas encore utilisé par l'église. Il tourne pour l'instant en local, sous Docker. Prochaine étape, le mettre en ligne pour que l'église l'essaie.",
+    screenshots: [
+      {
+        src800: recap800,
+        src1600: recap1600,
+        alt: "Page Récapitulatif : trois totaux (toutes les dépenses, à valider, validées), des onglets de filtre et le tableau des dépenses avec, pour chacune, l'avancement des paiements.",
+        caption:
+          'Le récapitulatif : ce qui reste à valider et, pour chaque dépense partagée, combien de personnes ont déjà payé.',
+      },
+      {
+        src800: participants800,
+        src1600: participants1600,
+        alt: "Fenêtre Participants d'un repas à 126 € : six personnes à 21 € chacune, quatre cochées comme ayant payé, 84 € encaissés et 42 € restants.",
+        caption:
+          "Le partage d'une dépense : la part de chacun est calculée au centime près, il ne reste qu'à cocher qui a payé.",
+      },
+      {
+        src800: entry800,
+        src1600: entry1600,
+        alt: "Page Saisie : le total du mois, 685 €, réparti par catégorie, puis le formulaire d'ajout d'une dépense.",
+        caption: 'La saisie : le total du mois par catégorie, puis le formulaire pour ajouter une dépense.',
+      },
+      {
+        src800: login800,
+        src1600: login1600,
+        alt: "Page de connexion : le titre Expense Tracker, le logo de l'église et le formulaire e-mail et mot de passe, sur fond sombre.",
+        caption: "La connexion, aux couleurs du logo de l'église : or et charbon, en thème clair comme en sombre.",
+      },
+    ],
   },
 };
