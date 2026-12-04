@@ -40,7 +40,7 @@ export function Projects({ onOpenCase }: ProjectsProps) {
               {/* data-return-focus : au retour de l'étude de cas, le focus revient ici (voir App.tsx). */}
               <a
                 href={`#/projets/${project.slug}`}
-                className="btn btn--red"
+                className="btn btn--accent"
                 onClick={handleOpen}
                 data-return-focus
               >

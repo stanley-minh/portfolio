@@ -1,4 +1,4 @@
-# Architecture du portfolio « Sen Đêm »
+# Architecture du portfolio « Sen Xanh »
 
 Vite + React 19 + TypeScript. Three.js pour le lotus 3D du fond, GSAP pour le rideau, Lenis pour le défilement doux. Pas de routeur externe : un mini-routeur par hash suffit pour deux pages.
 
@@ -34,14 +34,14 @@ src/
     Projects.tsx            Carte du projet
     Contact.tsx             Enveloppe lì xì et liens
     Footer.tsx              Pied de page
-    Shutter.tsx             Rideau de laque entre deux pages (GSAP)
+    Shutter.tsx             Rideau de fer entre deux pages (GSAP)
     Lotus3D/                Le lotus 3D du fond (Three.js), chargé par import dynamique
       Lotus3D.tsx           Composant : canvas fixe, caméra pilotée par le scroll
       scene.ts              Scène : lumières, matériaux, fleur, eau, lanternes, halo
       geometry.ts           Formes : pétale (surface paramétrée), réceptacle, étamines, feuilles
       textures.ts           Textures dessinées par code : pétale, feuille, bruit
       lanterns.ts           Lanternes en papier au-dessus de l'étang
-      config.ts / themes.ts Couleurs (palette par défaut + thème « Saigon » du site)
+      config.ts / themes.ts Couleurs (palette par défaut + thème « Sen Xanh » du site, celui du CV)
   pages/
     Home.tsx                Accueil
     CaseStudy.tsx           Étude de cas Expense Tracker
@@ -50,7 +50,7 @@ src/
 ## Principes
 
 - **Contenu séparé de l'affichage** : on modifie un texte dans `data/`, jamais dans un composant.
-- **Deux niveaux de tokens** : les composants utilisent des rôles (`--heading`, `--link`…), jamais une couleur brute. Un seul thème, la nuit laquée : changer la palette = modifier `tokens.css`.
+- **Deux niveaux de tokens** : tout ce qui se lit passe par un rôle (`--heading`, `--link`, `--accent`…) ; les couleurs brutes ne servent qu'au décor (SVG, enveloppe, rideau). Un seul thème, la nuit bleue du CV : changer la palette = modifier `tokens.css` (et `Lotus3D/themes.ts` pour la scène 3D).
 - **Le lotus 3D est un décor** : canvas fixe derrière le contenu (`z-index` 0), `aria-hidden`. Les sections après le Hero ont un voile (`--veil`) pour la lisibilité ; des « fenêtres » vides (`.lotus-window`) laissent voir la fleur entre deux sections.
 - **Performance** : three.js est chargé à part (`React.lazy`), le texte s'affiche d'abord. Petit écran ou petite machine : qualité « low » (sans ombres, reflet allégé).
 - **Accessibilité** : un statut est toujours dit par une forme ET un mot ; liens soulignés ; focus visible ; décor en `aria-hidden` ; focus déplacé sur le titre à chaque changement de page ; mouvement réduit respecté (pas de Lenis, pas de rideau, lotus en image fixe).

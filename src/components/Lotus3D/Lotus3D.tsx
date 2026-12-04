@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { applyTheme } from './config';
 import { createLotusScene, type LotusSceneHandle } from './scene';
-import { THEME_SAIGON } from './themes';
+import { THEME_SEN_XANH } from './themes';
 import styles from './Lotus3D.module.css';
 
 /**
@@ -10,7 +10,7 @@ import styles from './Lotus3D.module.css';
  * - La caméra tourne autour de la fleur au fil du défilement (0 en haut de page, 1 en bas).
  * - Sur grand écran, dans le Hero, la fleur est décalée à droite pour laisser le texte à gauche.
  * - Purement décoratif : `aria-hidden`, tout le contenu reste dans le HTML.
- * - Si WebGL est indisponible, on garde simplement le fond laqué du CSS.
+ * - Si WebGL est indisponible, on garde simplement le fond bleu nuit du CSS.
  */
 export function Lotus3D() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -19,7 +19,7 @@ export function Lotus3D() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    applyTheme(THEME_SAIGON); // les couleurs doivent être posées AVANT la création des textures
+    applyTheme(THEME_SEN_XANH); // les couleurs doivent être posées AVANT la création des textures
     // Petit écran ou petite machine : version allégée (sans ombres, reflet moins détaillé).
     const light = window.matchMedia('(max-width: 700px)').matches || (navigator.hardwareConcurrency ?? 8) <= 4;
 

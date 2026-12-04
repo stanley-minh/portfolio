@@ -4,7 +4,7 @@ import { LotusIcon } from './LotusSymbols';
 import styles from './Contact.module.css';
 
 /**
- * Contact : la carte sort d'une enveloppe rouge de Tết (bao lì xì).
+ * Contact : la carte sort d'une enveloppe de Tết (bao lì xì), rose lotus et liseré d'or.
  * L'enveloppe est décorative (aria-hidden) ; les liens, eux, restent
  * toujours visibles, sans clic ni animation à déclencher.
  */
@@ -55,7 +55,7 @@ export function Contact() {
             </ul>
           </div>
           <div className={styles.pocket} aria-hidden="true">
-            <LotusIcon id="lotus-red" size={64} />
+            <LotusIcon id="lotus-seal" size={64} />
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 .hero {
-  /* Voile laqué à gauche (sous le texte), transparent à droite (le lotus 3D apparaît). */
-  background: linear-gradient(90deg, rgb(13 3 3 / 0.92) 0%, rgb(13 3 3 / 0.7) 40%, rgb(13 3 3 / 0) 68%);
-  color: var(--kem); /* 17:1 sur le voile */
+  /* Voile bleu nuit à gauche (sous le texte), transparent à droite (le lotus 3D apparaît). */
+  background: linear-gradient(90deg, rgb(15 23 42 / 0.92) 0%, rgb(15 23 42 / 0.7) 40%, rgb(15 23 42 / 0) 68%);
+  color: var(--text); /* 16:1 sur le voile */
 }
 
 .grid {
@@ -27,44 +27,45 @@
   line-height: 1.15;
 }
 
-/* « Xin chào » en or, pour l'accrocher à l'alias vietnamien. */
+/* « Xin chào » en or, la couleur des étamines du lotus. */
 .helloVi {
-  color: var(--ngoc); /* 4,8:1 sur le rouge, et texte grand */
+  color: var(--vang-sen); /* 8,1:1 */
   font-weight: 800;
 }
 
 /*
-  Le texte doré à reflet, partagé par « Stanley Coute » et « Phước Lan ».
+  Le texte rose à reflet, partagé par « Stanley Coute » et « Phước Lan ».
   Les autres classes l'héritent avec `composes` (fonctionnalité des CSS Modules) :
   une seule définition, deux utilisations.
 */
-.goldShimmer {
-  color: var(--ngoc); /* repli : 4,8:1 sur le rouge */
+.shimmer {
+  color: var(--hong-nhat); /* repli : 11,5:1 */
 }
 
-/* Dégradé or seulement si le navigateur sait le « découper » dans le texte. */
+/* Dégradé rose seulement si le navigateur sait le « découper » dans le texte.
+   Sa teinte la plus foncée (--hong-sen) garde 4,8:1 : assez pour un texte de cette taille. */
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .goldShimmer {
+  .shimmer {
     background: linear-gradient(
       100deg,
-      var(--vang-mai) 0%,
-      var(--ngoc) 35%,
-      var(--ngoc-reflet) 50%,
-      var(--ngoc) 65%,
-      var(--vang-mai) 100%
+      var(--hong-sen) 0%,
+      var(--hong-nhat) 35%,
+      var(--trang) 50%,
+      var(--hong-nhat) 65%,
+      var(--hong-sen) 100%
     );
     background-size: 200% 100%;
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
     /* text-shadow ne marche pas sur un texte transparent : drop-shadow suit la forme des lettres. */
-    filter: drop-shadow(0 3px 0 var(--do-nep));
-    animation: reflet-or 7s ease-in-out infinite;
+    filter: drop-shadow(0 3px 0 var(--hong-dam));
+    animation: reflet 7s ease-in-out infinite;
   }
 }
 
 .name {
-  composes: goldShimmer;
+  composes: shimmer;
   /* clamp(min, idéal, max) : la taille suit la largeur d'écran, entre 48 et 104 px.
      « Stanley Coute » passe sur deux lignes quand la place manque. */
   /* Un peu d'air en haut et en bas : avec background-clip: text, l'encre qui sort de la boîte disparaît. */
@@ -81,7 +82,7 @@
   outline: none;
 }
 
-/* Le bloc alias : un petit « sceau » doré sous le nom officiel.
+/* Le bloc alias : un petit « sceau » sous le nom officiel.
    « alias » au-dessus, « Phước Lan » en dessous : même ordre à l'écran et à la lecture. */
 .alias {
   display: inline-flex;
@@ -91,9 +92,9 @@
   margin-top: 20px;
 }
 
-/* « Phước Lan » : grand, en or, avec un reflet qui glisse lentement. */
+/* « Phước Lan » : grand, en rose, avec un reflet qui glisse lentement. */
 .aliasName {
-  composes: goldShimmer;
+  composes: shimmer;
   /* padding + line-height généreux : les accents empilés (ướ) débordent vers le haut,
      et avec background-clip: text tout ce qui sort de la boîte deviendrait invisible. */
   padding-block: 0.14em 0.04em;
@@ -117,7 +118,7 @@
   letter-spacing: 0.4em;
   /* letter-spacing ajoute aussi un espace après la dernière lettre : on le compense pour rester centré. */
   margin-right: -0.4em;
-  color: var(--suong); /* 16:1 sur le voile laqué */
+  color: var(--text); /* 16:1 sur le voile */
 }
 
 .aliasTag::before,
@@ -125,10 +126,10 @@
   content: '';
   width: 36px;
   height: 1px;
-  background: var(--ngoc);
+  background: var(--vang-sen);
 }
 
-@keyframes reflet-or {
+@keyframes reflet {
   0%,
   100% {
     background-position: 100% 0;
@@ -154,8 +155,8 @@
 }
 
 /*
-  La recherche d'alternance : un encart cerclé d'or, juste sous la présentation.
-  Le voile sombre renforce le contraste : ngoc passe au-dessus de 4,8:1 et suong au-dessus de 5,7:1.
+  La recherche d'alternance, juste sous la présentation : le même encart que le badge
+  « Disponible dès maintenant » du CV (bleu nuit, titre blanc, précisions en rose pâle).
 */
 .availability {
   display: flex;
@@ -164,15 +165,16 @@
   max-width: 46ch;
   margin-top: 22px;
   padding: 14px 20px 14px 16px;
-  border: 1px solid var(--ngoc);
+  border: 1px solid var(--xanh-ho);
   border-radius: var(--radius);
-  background: rgb(0 0 0 / 0.35);
+  background: var(--accent);
+  color: var(--on-accent-soft); /* 5,9:1 */
 }
 
 .availabilityTitle {
   display: block;
   margin-bottom: 2px;
-  color: var(--ngoc);
+  color: var(--on-accent); /* 9,1:1 */
   font-size: 1.125rem;
   font-weight: 700;
 }
@@ -184,17 +186,17 @@
   height: 10px;
   margin-top: 0.5em;
   border-radius: 50%;
-  background: var(--ngoc);
+  background: var(--hong-nhat);
   animation: dispo-pulse 2.4s ease-out infinite;
 }
 
 @keyframes dispo-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgb(255 216 115 / 0.7);
+    box-shadow: 0 0 0 0 rgb(245 194 208 / 0.7);
   }
   70%,
   100% {
-    box-shadow: 0 0 0 10px rgb(255 216 115 / 0);
+    box-shadow: 0 0 0 10px rgb(245 194 208 / 0);
   }
 }
 
@@ -217,13 +219,13 @@
 }
 
 .primary {
-  background: var(--ngoc);
-  color: var(--than-chi); /* 10,9:1 */
+  background: var(--btn-bg);
+  color: var(--btn-text); /* 11,5:1 */
 }
 
 .secondary {
-  border-color: var(--suong);
-  color: var(--suong);
+  border-color: var(--text);
+  color: var(--text);
 }
 
 /* Sur le voile sombre, le survol éclaircit légèrement le bouton. */
@@ -244,6 +246,6 @@
 
   /* Sur mobile, le texte occupe toute la largeur : le voile couvre tout, du bas vers le haut. */
   .hero {
-    background: linear-gradient(0deg, rgb(13 3 3 / 0.94) 35%, rgb(13 3 3 / 0.55) 75%, rgb(13 3 3 / 0.2));
+    background: linear-gradient(0deg, rgb(15 23 42 / 0.94) 35%, rgb(15 23 42 / 0.55) 75%, rgb(15 23 42 / 0.2));
   }
 }

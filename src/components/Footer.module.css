@@ -1,6 +1,6 @@
 .footer {
-  background: var(--do-li-xi);
-  color: var(--suong);
+  background: var(--accent); /* le bleu nuit du bandeau du CV */
+  color: var(--on-accent); /* 9,1:1 */
   font-size: 1rem;
 }
 

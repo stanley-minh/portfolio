@@ -14,7 +14,7 @@ interface HeaderProps {
 
 /**
  * En-tête collant : nom, ancres de la page d'accueil, CV.
- * (Plus de bouton de thème : le site est en nuit laquée, comme le lotus 3D du fond.)
+ * (Pas de bouton de thème : le site est en nuit bleue, comme le lotus 3D du fond.)
  */
 export function Header({ isHome, onGoHome, onBack }: HeaderProps) {
   // Sur l'étude de cas, le nom ramène à l'accueil avec la transition.

@@ -59,13 +59,13 @@ a {
   outline-offset: 3px;
 }
 
-.on-red :focus-visible {
-  outline-color: var(--suong);
+.on-accent :focus-visible {
+  outline-color: var(--on-accent);
 }
 
 /*
   Le lotus 3D (<Lotus3D />) est un canvas fixé derrière le site (z-index 0).
-  Le contenu passe au-dessus ; chaque section après le Hero reçoit un voile laqué
+  Le contenu passe au-dessus ; chaque section après le Hero reçoit un voile bleu nuit
   pour que le texte reste lisible, et des « fenêtres » vides laissent voir la fleur.
 */
 main,
@@ -228,10 +228,11 @@ main[id] {
   border-color: var(--rule);
 }
 
-.btn--red {
-  background: var(--do-li-xi);
-  color: var(--suong);
-  border-color: var(--do-li-xi);
+/* Le bouton qui appelle à l'action : rose lotus, il se détache sur la nuit bleue. */
+.btn--accent {
+  background: var(--accent-warm);
+  color: var(--on-accent-warm);
+  border-color: var(--accent-warm);
 }
 
 /* Petite étiquette de compétence ou de technologie */

@@ -28,7 +28,7 @@ export interface LotusColors {
   keyLight: string; // lumière principale
   rimLight: string; // contre-jour
   innerGlow: string; // lueur au cœur de la fleur
-  lanternRed: string; // papier des lanternes
+  lanternPaper: string; // papier des lanternes
   lanternGlow: string; // lumière de la bougie
   gold: string; // métal doré des lanternes
 }
@@ -57,7 +57,7 @@ export const COLORS: LotusColors = {
   keyLight: '#fff0da',
   rimLight: '#a9c8ff',
   innerGlow: '#ffd2a8',
-  lanternRed: '#b3122e',
+  lanternPaper: '#b3122e',
   lanternGlow: '#ff5a2a',
   gold: '#d9a441',
 };

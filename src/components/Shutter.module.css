@@ -6,18 +6,18 @@
   pointer-events: none;
 }
 
-/* Les lames du rideau : un dégradé répété toutes les 16 px. */
+/* Les lames du rideau, bleu nuit filé d'or : un dégradé répété toutes les 16 px. */
 .panel {
   position: absolute;
   inset: 0;
   transform: translateY(-100%); /* rangé au-dessus de l'écran au départ */
-  background-color: var(--rideau-1);
+  background-color: var(--xanh-dem);
   background-image: repeating-linear-gradient(
     180deg,
-    var(--rideau-2) 0 6px,
+    var(--xanh-ho) 0 6px,
     var(--thep) 6px 9px,
-    var(--rideau-3) 9px 11px,
-    var(--rideau-1) 11px 16px
+    var(--vang-sam) 9px 11px,
+    var(--xanh-dem) 11px 16px
   );
 }
 
@@ -26,8 +26,8 @@
   inset-inline: 0;
   bottom: 0;
   height: 28px;
-  background: var(--rideau-bas);
-  border-top: 2px solid var(--rideau-3);
+  background: var(--xanh-tham);
+  border-top: 2px solid var(--vang-sam);
 }
 
 .handle {
@@ -38,10 +38,10 @@
   height: 10px;
   margin-left: -36px;
   border-radius: 3px;
-  background: var(--than-chi);
+  background: var(--muc);
 }
 
-/* Le papier rouge de Tết, posé en losange sur le rideau */
+/* Le papier de Tết, rose lotus bordé d'or, posé en losange sur le rideau */
 .paper {
   position: absolute;
   left: 50%;
@@ -50,8 +50,8 @@
   height: 230px;
   margin: -115px 0 0 -115px;
   transform: rotate(45deg);
-  border: 4px solid var(--vang-dat);
-  background: var(--do-li-xi);
+  border: 4px solid var(--vang-sen);
+  background: var(--accent-warm);
 }
 
 .paperContent {
@@ -70,10 +70,10 @@
   line-height: 1;
   font-weight: 800;
   font-stretch: 125%;
-  color: var(--ngoc);
+  color: var(--on-accent-warm); /* 4,8:1 */
 }
 
 .sign {
   font-size: 0.9375rem;
-  color: var(--suong);
+  color: var(--on-accent-warm); /* 4,8:1 */
 }

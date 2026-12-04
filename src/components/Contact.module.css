@@ -37,7 +37,7 @@
   inset-inline: 0;
   bottom: 240px;
   height: 150px;
-  background: var(--do-nep);
+  background: var(--hong-dam);
   clip-path: polygon(0 100%, 50% 0, 100% 100%);
 }
 
@@ -47,7 +47,7 @@
   bottom: 0;
   height: 240px;
   border-radius: var(--radius);
-  background: var(--do-li-xi);
+  background: var(--hong-sen);
 }
 
 .card {
@@ -98,15 +98,15 @@
   justify-content: center;
   height: 140px;
   border-radius: 0 0 var(--radius) var(--radius);
-  background: var(--do-tham);
+  background: var(--hong-tham);
 }
 
-/* Le liseré ocre de l'enveloppe */
+/* Le liseré doré de l'enveloppe */
 .pocket::before {
   content: '';
   position: absolute;
   inset: 10px;
-  border: 1.5px solid var(--vang-dat);
+  border: 1.5px solid var(--vang-sen);
   border-radius: var(--radius-sm);
 }
 

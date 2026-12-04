@@ -1,5 +1,5 @@
 .main {
-  background: var(--veil); /* voile laqué : le texte reste lisible devant le lotus 3D */
+  background: var(--veil); /* voile bleu nuit : le texte reste lisible devant le lotus 3D */
 }
 
 .main:focus {
@@ -39,7 +39,7 @@
   margin-top: 48px;
   font-size: 2.125rem;
   font-weight: 700;
-  color: var(--heading); /* rouge en clair, or en sombre : le rouge n'y ferait que 2,3:1 */
+  color: var(--heading); /* rose pâle : 11,5:1 (le rose lotus vif n'y ferait que 4,8:1) */
 }
 
 .p {

@@ -1,52 +1,45 @@
 /**
- * Design tokens « Sen Đêm » (lotus de nuit) : laque rouge-noir, or et rouge lì xì,
- * autour du lotus 3D qui sert de fond à tout le site.
+ * Design tokens « Sen Xanh » (lotus sur l'eau bleu nuit) : la palette du CV.
+ * Bleu marine du bandeau, rose du lotus, or des étamines, encre du texte.
+ * Le site et le CV ont ainsi la même identité visuelle.
  *
  * Deux niveaux :
  *  1. Les primitives : les couleurs brutes, nommées d'après la palette.
- *     On ne les utilise presque jamais directement dans les composants.
+ *     Les composants ne les utilisent que pour le DÉCOR (illustrations SVG,
+ *     enveloppe, rideau), jamais pour du texte.
  *  2. Les tokens sémantiques : le RÔLE d'une couleur (fond, texte, lien…).
- *     Les composants n'utilisent qu'eux : changer la palette = modifier ce fichier.
+ *     Tout ce qui se lit passe par eux : changer la palette = modifier ce fichier.
  *
  * Contrastes vérifiés (WCAG) : voir les commentaires à côté de chaque rôle.
  */
 
 /* ---------- 1. Primitives ---------- */
 :root {
-  /* Feu : le rouge du lì xì */
-  --do-li-xi: #b3261e;
-  --do-tham: #a0221b;
-  --do-nep: #8e1c16;
-  --do-sau: #5f100c; /* rouge profond : ombres et cœur des pétales (décor uniquement) */
+  /* Encre et nuit : les bleus du CV */
+  --muc: #0f172a; /* encre (mực) : le texte du CV, le fond du site */
+  --xanh-dem: #2e4a6b; /* bleu nuit : bandeau et badge « Disponible » du CV */
+  --xanh-ho: #3d5f8a; /* bleu du lac : titres de section du CV */
+  --xanh-sau: #2e3a55; /* bleu profond : cœur du lotus du CV */
+  --xanh-tham: #1e2f47; /* bleu nuit foncé (dérivé) : surfaces et ombres */
 
-  /* Terre : les ors et l'ocre */
-  --vang-mai: #f2b01e;
-  --ngoc: #ffd873;
-  --ngoc-reflet: #fff3cc;
-  --vang-dat: #c08a2e;
-  --vang-kim: #e0b45a;
-  --dong: #7a5216;
-  --nu: #e7b65a;
-  --nau-dam: #5e2a10;
+  /* Lotus : les roses du CV */
+  --hong-sen: #d9577f; /* rose lotus : contour du lotus et icônes du CV */
+  --hong-tham: #c2456d; /* rose soutenu (dérivé) : seul rose qui porte du texte blanc (4,8:1) */
+  --hong-dam: #9e2f55; /* rose profond (dérivé) : ombres et cœur des pétales (décor uniquement) */
+  --hong-nhat: #f5c2d0; /* rose pâle : sous-titre et lien du CV */
+  --hong-phan: #f8dde4; /* voile rose : bande de présentation du CV */
 
-  /* Métal : graphite, acier, argent */
-  --than-chi: #24272b;
-  --tam-thep: #2e3238;
-  --thep: #5e656d;
-  --bac: #c5cad0;
-  --suong: #eef0f2;
+  /* Or : les étamines du lotus du CV */
+  --vang-sen: #d4a84b; /* or du lotus */
+  --vang-nhat: #ecd28f; /* or clair (dérivé) : reflets */
+  --vang-reflet: #faf0d7; /* or presque blanc (dérivé) : éclat, lumière de bougie */
+  --vang-sam: #a07a2c; /* or sombre (dérivé) : liserés et volumes */
+
+  /* Ardoise : les gris bleutés du texte du CV */
+  --suong: #f1f5f9; /* brume : texte principal sur la nuit */
+  --da: #cbd5e1; /* pierre : texte secondaire */
+  --thep: #64748b; /* acier : lames du rideau, anneaux du calendrier */
   --trang: #ffffff;
-
-  /* Nuit laquée : le fond du lotus 3D et le texte crème posé dessus */
-  --laque: #0d0303;
-  --kem: #f5ecdc;
-  --kem-mo: #d9c9ae;
-
-  /* Rideau de laque rouge (décor uniquement) */
-  --rideau-1: #8e1c16;
-  --rideau-2: #a0221b;
-  --rideau-3: #c08a2e;
-  --rideau-bas: #5f100c;
 
   /* Typographie */
   --font-display: 'Archivo Variable', system-ui, sans-serif;
@@ -61,33 +54,36 @@
   --radius-pill: 999px; /* bords entièrement arrondis : réservé aux éléments cliquables */
 }
 
-/* ---------- 2. Sémantique : la nuit laquée (thème unique) ----------
-   Le lotus 3D est une scène de nuit : le site n'a plus de thème clair.
-   Les contrastes sont mesurés sur --bg ; --surface et --veil sont assez opaques
-   (88 à 90 %) pour que le texte reste lisible même devant un pétale éclairé. */
+/* ---------- 2. Sémantique : la nuit bleue (thème unique) ----------
+   Le lotus 3D est une scène de nuit : le site n'a pas de thème clair.
+   Contrastes mesurés sur --bg ; --surface et --veil sont assez opaques
+   (88 à 90 %) pour que le texte reste lisible même devant un pétale éclairé
+   (pire cas mesuré : rose pâle à 9,1:1 sur le voile devant un pétale clair). */
 :root {
   color-scheme: dark;
-  --bg: var(--laque);
-  --surface: rgb(30 10 8 / 0.9);
-  --veil: rgb(13 3 3 / 0.88); /* voile des sections posées sur le lotus */
-  --text: var(--kem); /* 17,0:1 */
-  --muted: var(--kem-mo); /* 12,0:1 */
-  --heading: var(--vang-kim); /* 9,6:1 */
-  --link: var(--ngoc); /* 13,7:1 */
-  --label: var(--vang-kim); /* 9,6:1 */
-  --rule: rgb(224 180 90 / 0.3);
-  --mark: var(--kem-mo);
-  --btn-bg: var(--ngoc);
-  --btn-text: var(--nau-dam); /* 9,8:1 */
-  --done-bg: var(--kem);
-  --done-text: var(--nau-dam);
-  --nav-hover: rgb(255 216 115 / 0.14); /* voile or sous un lien survolé */
+  --bg: var(--muc);
+  --surface: rgb(30 47 71 / 0.9); /* --xanh-tham à 90 % */
+  --veil: rgb(15 23 42 / 0.88); /* voile des sections posées sur le lotus */
+  --text: var(--suong); /* 16,3:1 */
+  --muted: var(--da); /* 12,0:1 */
+  --heading: var(--hong-nhat); /* 11,5:1 */
+  --link: var(--hong-nhat); /* 11,5:1 */
+  --label: var(--vang-sen); /* 8,1:1 */
+  --rule: rgb(245 194 208 / 0.28); /* filet rose pâle */
+  --mark: var(--da);
+  --btn-bg: var(--hong-nhat);
+  --btn-text: var(--muc); /* 11,5:1 */
+  --done-bg: var(--suong);
+  --done-text: var(--muc); /* 16,3:1 */
+  --now-bg: var(--vang-sen);
+  --now-text: var(--muc); /* 8,1:1 */
+  --nav-hover: rgb(245 194 208 / 0.14); /* voile rose sous un lien survolé */
 
-  /* La perle, la nuit : elle devient la lune (« chầu nguyệt »), pâle et rayonnante. */
-  --pearl-shine: var(--trang);
-  --pearl-core: var(--ngoc-reflet);
-  --pearl-edge: var(--vang-kim);
-  --pearl-rim: var(--vang-kim);
-  --pearl-glow: rgb(255 243 204 / 0.8);
-  --pearl-glow-strength: 1;
+  /* Bandeaux pleins, comme le bandeau et le badge du CV */
+  --accent: var(--xanh-dem);
+  --on-accent: var(--trang); /* 9,1:1 */
+  --on-accent-soft: var(--hong-nhat); /* 5,9:1 : le sous-titre rose du badge du CV */
+  /* Le rose qui appelle à l'action (bouton principal d'un projet, papier du rideau) */
+  --accent-warm: var(--hong-tham);
+  --on-accent-warm: var(--trang); /* 4,8:1 */
 }
