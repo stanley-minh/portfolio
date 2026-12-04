@@ -16,14 +16,20 @@ export const IDENTITY = {
  * (et le bloc <noscript> d'index.html, qui ne peut pas l'importer).
  */
 export const ALTERNANCE = {
-  diploma: 'DWWM',
+  /** Le nom de la formation, tel qu'il est écrit sur le CV. */
+  program: 'Graduate Développeur web full stack',
+  school: 'Studi',
+  /** Le titre officiel visé : celui que les recruteurs connaissent. */
+  title: 'titre DWWM, RNCP niveau 5',
   city: 'Toulouse',
   start: 'dès maintenant',
-  rhythm: '4 jours en entreprise et 1 jour en formation',
+  /** Comme sur le CV : on s'adapte au rythme de l'entreprise. */
+  schedule: 'planning adaptable',
 } as const;
 
 export const CONTACT = {
-  email: 'stanleybullet.pro@gmail.com',
+  /** La même adresse que sur le CV et le profil GitHub. */
+  email: 'coutestanley@gmail.com',
   github: 'https://github.com/stanley-minh',
   linkedin: 'https://www.linkedin.com/in/stancte',
   /**

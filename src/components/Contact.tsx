@@ -17,8 +17,7 @@ export function Contact() {
             Me contacter
           </h2>
           <p className={styles.text}>
-            Je recherche une entreprise pour préparer le titre {ALTERNANCE.diploma} en alternance, à {ALTERNANCE.city},{' '}
-            {ALTERNANCE.start}, au rythme de {ALTERNANCE.rhythm}. N'hésitez pas à me contacter.
+            {`Je recherche une entreprise pour préparer en alternance le ${ALTERNANCE.program} de ${ALTERNANCE.school} (${ALTERNANCE.title}), à ${ALTERNANCE.city}, ${ALTERNANCE.start}, avec un ${ALTERNANCE.schedule}. N'hésitez pas à me contacter.`}
           </p>
         </div>
 
