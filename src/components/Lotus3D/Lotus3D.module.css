@@ -7,4 +7,14 @@
   width: 100vw;
   height: 100vh;
   pointer-events: none; /* les clics traversent jusqu'au contenu */
+  /* Invisible tant que la scène n'est pas prête : on voit le fond bleu nuit du body,
+     de la même couleur que le ciel de la scène, donc pas de « saut » à l'apparition. */
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+/* Première image dessinée : la fleur apparaît en fondu (instantanément si le mouvement est réduit,
+   global.css coupe alors toutes les transitions). */
+.ready {
+  opacity: 1;
 }

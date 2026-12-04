@@ -9,7 +9,7 @@ import styles from './Hero.module.css';
  */
 export function Hero() {
   return (
-    <section id="haut" className={`on-red ${styles.hero}`} aria-labelledby="page-title">
+    <section id="haut" className={styles.hero} aria-labelledby="page-title">
       <div className={`wrap ${styles.grid}`}>
         <p className={styles.hello}>
           <span lang="vi" className={styles.helloVi}>

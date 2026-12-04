@@ -21,14 +21,14 @@
   }
 }
 
-/* Un filet doré qui s'efface vers les bords, à la place d'une bordure grise. */
+/* Un filet rose et or (les couleurs du lotus) qui s'efface vers les bords, à la place d'une bordure grise. */
 .header::after {
   content: '';
   position: absolute;
   inset-inline: 0;
   bottom: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--vang-mai) 20%, var(--vang-kim) 80%, transparent);
+  background: linear-gradient(90deg, transparent, var(--hong-sen) 20%, var(--vang-sen) 80%, transparent);
   opacity: 0.8;
 }
 

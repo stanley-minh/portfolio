@@ -4,14 +4,14 @@
 </picture>
 
 <p align="center">
-  <a href="https://stanley-minh.github.io/portfolio/"><img alt="Voir le site" src="https://img.shields.io/badge/Voir_le_site-B3261E?style=for-the-badge&logo=githubpages&logoColor=FFD873"></a>
-  <a href="https://github.com/stanley-minh/portfolio/actions/workflows/deploy.yml"><img alt="Statut du déploiement" src="https://img.shields.io/github/actions/workflow/status/stanley-minh/portfolio/deploy.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=FFD873&label=D%C3%A9ploiement&color=2E3238"></a>
+  <a href="https://stanley-minh.github.io/portfolio/"><img alt="Voir le site" src="https://img.shields.io/badge/Voir_le_site-2E4A6B?style=for-the-badge&logo=githubpages&logoColor=F5C2D0"></a>
+  <a href="https://github.com/stanley-minh/portfolio/actions/workflows/deploy.yml"><img alt="Statut du déploiement" src="https://img.shields.io/github/actions/workflow/status/stanley-minh/portfolio/deploy.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=F5C2D0&label=D%C3%A9ploiement&color=0F172A"></a>
 </p>
 
 # Portfolio · Stanley Coute (Phước Lan)
 
 Portfolio de développeur web full-stack en formation : parcours, projets et contact.
-Thème « Sen Đêm » (lotus de nuit) : un lotus réaliste en 3D (Three.js), or et rouge lì xì, posé sur un étang laqué éclairé de lanternes. La caméra tourne autour de la fleur au fil du défilement.
+Thème « Sen Xanh » (lotus sur l'eau bleu nuit), aux couleurs du CV : un lotus réaliste en 3D (Three.js), rose aux étamines dorées, posé sur un étang bleu nuit éclairé de lanternes. La caméra tourne autour de la fleur au fil du défilement.
 
 **En ligne : https://stanley-minh.github.io/portfolio/**
 
@@ -47,8 +47,8 @@ npm run lint     # analyse du code (oxlint)
 ## Accessibilité
 
 - Lisible au clavier : lien « Aller au contenu », focus visible, focus déplacé sur le titre à chaque changement de page.
-- Contrastes conformes WCAG AA : le texte est posé sur un voile laqué opaque à 88-90 %, jamais directement sur la scène 3D.
-- Le lotus 3D est décoratif (`aria-hidden`) : tout le contenu reste dans le HTML. Sans WebGL, le fond laqué simple s'affiche.
+- Contrastes conformes WCAG AA : le texte est posé sur un voile bleu nuit opaque à 88-90 %, jamais directement sur la scène 3D.
+- Le lotus 3D est décoratif (`aria-hidden`) : tout le contenu reste dans le HTML. Sans WebGL, le fond bleu nuit simple s'affiche.
 - Les statuts du parcours sont donnés par une forme et un mot, jamais par la couleur seule.
 - Le réglage système « réduire les animations » coupe le défilement doux, le rideau et l'animation du lotus (image fixe, mise à jour au défilement).
 - Sans JavaScript, un bloc `<noscript>` d'[index.html](index.html) donne l'essentiel : nom, recherche d'alternance, contact et CV.

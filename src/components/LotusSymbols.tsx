@@ -7,7 +7,8 @@
  *  - lotus         : rosace complète, étape terminée
  *  - lotus-opening : seulement l'anneau intérieur, vide, étape en cours
  *  - lotus-bud     : bourgeon fermé, objectif
- *  - lotus-red / lotus-bud-red : variantes contrastées pour le fond rouge
+ *  - lotus-seal / lotus-bud-seal : variantes en relief, pour le sceau posé sur le rose
+ *    (poche de l'enveloppe, papier du rideau)
  *
  * Attention : en SVG, `var(--x)` ne marche pas de façon fiable dans un
  * attribut (fill="var(--x)"). On passe donc par `style`, qui est du CSS.
@@ -46,7 +47,7 @@ function PetalRing({ path, offset, fill, stroke, width }: RingProps) {
 function SeedPod() {
   return (
     <>
-      <circle r="3.4" strokeWidth={0.7} style={{ fill: 'url(#seed-depth)', stroke: 'var(--vang-dat)' }} />
+      <circle r="3.4" strokeWidth={0.7} style={{ fill: 'url(#seed-depth)', stroke: 'var(--vang-sam)' }} />
       {[
         [0, 0],
         [1.7, 0],
@@ -54,7 +55,7 @@ function SeedPod() {
         [0, 1.7],
         [0, -1.7],
       ].map(([x, y]) => (
-        <circle key={`${x}${y}`} cx={x} cy={y} r="0.6" style={{ fill: 'var(--vang-dat)' }} />
+        <circle key={`${x}${y}`} cx={x} cy={y} r="0.6" style={{ fill: 'var(--vang-sam)' }} />
       ))}
     </>
   );
@@ -79,65 +80,66 @@ export function LotusSymbols() {
           ils se calent sur la boîte de CHAQUE pétale, dans son propre repère, donc
           ils tournent avec lui. y=1 → base du pétale (dans l'ombre), y=0 → pointe (dans la lumière).
         */}
-        <linearGradient id="petal-red-depth" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" style={{ stopColor: 'var(--do-sau)' }} />
-          <stop offset="0.55" style={{ stopColor: 'var(--do-nep)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--do-tham)' }} />
+        <linearGradient id="petal-pink-depth" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" style={{ stopColor: 'var(--hong-dam)' }} />
+          <stop offset="0.55" style={{ stopColor: 'var(--hong-tham)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hong-sen)' }} />
         </linearGradient>
         <linearGradient id="petal-gold-depth" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" style={{ stopColor: 'var(--vang-dat)' }} />
-          <stop offset="0.5" style={{ stopColor: 'var(--vang-mai)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--ngoc)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--vang-sam)' }} />
+          <stop offset="0.5" style={{ stopColor: 'var(--vang-sen)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--vang-nhat)' }} />
         </linearGradient>
         {/* Le cœur bombé : un point de lumière décalé en haut à gauche. */}
         <radialGradient id="seed-depth" cx="0.38" cy="0.35" r="0.7">
-          <stop offset="0" style={{ stopColor: 'var(--ngoc-reflet)' }} />
-          <stop offset="0.45" style={{ stopColor: 'var(--ngoc)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--vang-mai)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--vang-reflet)' }} />
+          <stop offset="0.45" style={{ stopColor: 'var(--vang-nhat)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--vang-sen)' }} />
         </radialGradient>
         {/* Le bourgeon est arrondi : dégradé de gauche à droite, comme un volume cylindrique. */}
         <linearGradient id="bud-gold-depth" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" style={{ stopColor: 'var(--vang-dat)' }} />
-          <stop offset="0.4" style={{ stopColor: 'var(--ngoc)' }} />
-          <stop offset="0.75" style={{ stopColor: 'var(--vang-mai)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--vang-dat)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--vang-sam)' }} />
+          <stop offset="0.4" style={{ stopColor: 'var(--vang-nhat)' }} />
+          <stop offset="0.75" style={{ stopColor: 'var(--vang-sen)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--vang-sam)' }} />
         </linearGradient>
         {/* Petite ombre portée : l'anneau intérieur et le cœur « flottent » au-dessus des pétales extérieurs. */}
         <filter id="petal-lift" x="-30%" y="-30%" width="160%" height="160%">
-          <feDropShadow dx="0" dy="0.5" stdDeviation="0.6" style={{ floodColor: 'var(--do-sau)' }} floodOpacity="0.7" />
+          <feDropShadow dx="0" dy="0.5" stdDeviation="0.6" style={{ floodColor: 'var(--xanh-sau)' }} floodOpacity="0.7" />
         </filter>
 
+        {/* Comme le lotus du CV : pétales extérieurs roses, pétales intérieurs dorés. */}
         <g id="lotus">
-          <PetalRing path={OUTER_PETAL} offset={0} fill="var(--do-li-xi)" stroke="var(--mark)" width={0.7} />
-          <PetalRing path={INNER_PETAL} offset={22.5} fill="var(--vang-mai)" stroke="var(--mark)" width={0.7} />
+          <PetalRing path={OUTER_PETAL} offset={0} fill="var(--hong-sen)" stroke="var(--mark)" width={0.7} />
+          <PetalRing path={INNER_PETAL} offset={22.5} fill="var(--vang-sen)" stroke="var(--mark)" width={0.7} />
           <SeedPod />
         </g>
         <g id="lotus-opening">
           <PetalRing path={INNER_PETAL} offset={22.5} fill="var(--bg)" stroke="var(--mark)" width={1.2} />
-          <circle r="3" style={{ fill: 'var(--vang-dat)' }} />
+          <circle r="3" style={{ fill: 'var(--vang-sam)' }} />
         </g>
         <g id="lotus-bud">
-          <Bud fill="var(--vang-mai)" tip="var(--do-li-xi)" stroke="var(--mark)" tipStroke="var(--mark)" stem="var(--mark)" />
+          <Bud fill="var(--vang-sen)" tip="var(--hong-sen)" stroke="var(--mark)" tipStroke="var(--mark)" stem="var(--mark)" />
         </g>
-        {/* Sur le rouge : pétales rouge foncé bordés d'or pour rester visibles. */}
-        <g id="lotus-red">
-          <PetalRing path={OUTER_PETAL} offset={0} fill="url(#petal-red-depth)" stroke="var(--ngoc)" width={0.7} />
+        {/* Sur le rose : pétales en relief bordés d'or pour se détacher du fond. */}
+        <g id="lotus-seal">
+          <PetalRing path={OUTER_PETAL} offset={0} fill="url(#petal-pink-depth)" stroke="var(--vang-nhat)" width={0.7} />
           <g filter="url(#petal-lift)">
-            <PetalRing path={INNER_PETAL} offset={22.5} fill="url(#petal-gold-depth)" stroke="var(--nau-dam)" width={0.7} />
+            <PetalRing path={INNER_PETAL} offset={22.5} fill="url(#petal-gold-depth)" stroke="var(--hong-dam)" width={0.7} />
           </g>
           <g filter="url(#petal-lift)">
             <SeedPod />
           </g>
         </g>
-        <g id="lotus-bud-red">
-          <Bud fill="url(#bud-gold-depth)" tip="var(--do-nep)" stroke="var(--nau-dam)" tipStroke="var(--ngoc)" stem="var(--bac)" />
+        <g id="lotus-bud-seal">
+          <Bud fill="url(#bud-gold-depth)" tip="var(--hong-tham)" stroke="var(--hong-dam)" tipStroke="var(--vang-nhat)" stem="var(--da)" />
         </g>
       </defs>
     </svg>
   );
 }
 
-export type LotusId = 'lotus' | 'lotus-opening' | 'lotus-bud' | 'lotus-red';
+export type LotusId = 'lotus' | 'lotus-opening' | 'lotus-bud' | 'lotus-seal';
 
 /**
  * Un lotus isolé (marqueurs du parcours, légende, sceau de l'enveloppe).

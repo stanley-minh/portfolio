@@ -56,8 +56,8 @@
   align-items: baseline;
   gap: 12px;
   padding: 16px 20px;
-  background: var(--do-li-xi);
-  color: var(--suong);
+  background: var(--accent-warm);
+  color: var(--on-accent-warm); /* 4,8:1 */
   font-weight: 500;
 }
 

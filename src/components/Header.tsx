@@ -14,7 +14,7 @@ interface HeaderProps {
 
 /**
  * En-tête collant : nom, ancres de la page d'accueil, CV.
- * (Plus de bouton de thème : le site est en nuit laquée, comme le lotus 3D du fond.)
+ * (Pas de bouton de thème : le site est en nuit bleue, comme le lotus 3D du fond.)
  */
 export function Header({ isHome, onGoHome, onBack }: HeaderProps) {
   // Sur l'étude de cas, le nom ramène à l'accueil avec la transition.
@@ -46,7 +46,7 @@ export function Header({ isHome, onGoHome, onBack }: HeaderProps) {
               <span className={styles.label}>Retour aux projets</span>
             </button>
           )}
-          <a href={CONTACT.cv} className={`btn btn--dark ${styles.iconBtn}`} download>
+          <a href={CONTACT.cv} className={`btn btn--dark ${styles.iconBtn}`} download={CONTACT.cvFileName}>
             <DownloadIcon />
             <span className={styles.label}>Télécharger le CV</span>
           </a>

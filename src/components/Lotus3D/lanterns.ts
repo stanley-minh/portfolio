@@ -9,9 +9,10 @@ function paperTexture(): THREE.CanvasTexture {
   const ctx = c.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D indisponible');
   const g = ctx.createLinearGradient(0, 0, 0, 256);
-  g.addColorStop(0, '#3a0608');
+  // Haut et bas du ballon assombris (prune foncé) : ils seront multipliés par la couleur du papier.
+  g.addColorStop(0, '#2a0f22');
   g.addColorStop(0.5, '#ffffff');
-  g.addColorStop(1, '#3a0608');
+  g.addColorStop(1, '#2a0f22');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, 512, 256);
   ctx.globalCompositeOperation = 'multiply';
@@ -30,13 +31,13 @@ function paperTexture(): THREE.CanvasTexture {
 }
 
 /**
- * Lanternes en papier rouge qui flottent au-dessus de l'étang (lumière + reflet dans l'eau).
+ * Lanternes en papier (couleur `COLORS.lanternPaper`) qui flottent au-dessus de l'étang (lumière + reflet dans l'eau).
  * @returns une fonction à appeler à chaque image avec le temps (s), pour le balancement.
  */
 export function addLanterns(scene: THREE.Scene, rand: () => number): (t: number) => void {
   const paper = paperTexture();
   const paperMat = new THREE.MeshStandardMaterial({
-    color: COLORS.lanternRed,
+    color: COLORS.lanternPaper,
     map: paper,
     emissive: COLORS.lanternGlow,
     emissiveMap: paper,

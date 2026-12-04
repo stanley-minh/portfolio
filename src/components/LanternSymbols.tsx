@@ -1,5 +1,5 @@
 /**
- * La lanterne en papier rouge (« đèn lồng »), la même que celles qui flottent
+ * La lanterne en papier rose lotus (« đèn lồng »), la même que celles qui flottent
  * au-dessus de l'étang du lotus 3D. Dessinée une seule fois, puis réutilisée
  * avec `<use href="#lantern" />`.
  * Chaque motif tient dans un rectangle de 30 × 42 (viewBox="-15 -21 30 42").
@@ -55,17 +55,17 @@ export function LanternSymbols() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
       <defs>
-        {/* Le papier éclairé de l'intérieur : blanc chaud au centre (la bougie), rouge sur les bords. */}
+        {/* Le papier éclairé de l'intérieur : blanc chaud au centre (la bougie), rose sur les bords. */}
         <radialGradient id="lantern-light" cx="0.5" cy="0.55" r="0.6">
-          <stop offset="0" style={{ stopColor: 'var(--ngoc-reflet)' }} />
-          <stop offset="0.25" style={{ stopColor: 'var(--vang-mai)' }} />
-          <stop offset="0.6" style={{ stopColor: 'var(--do-li-xi)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--do-nep)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--vang-reflet)' }} />
+          <stop offset="0.25" style={{ stopColor: 'var(--vang-nhat)' }} />
+          <stop offset="0.6" style={{ stopColor: 'var(--hong-sen)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--hong-dam)' }} />
         </radialGradient>
         {/* La flamme : dorée à la base, presque blanche à la pointe. */}
         <linearGradient id="flame-light" x1="0" y1="1" x2="0" y2="0">
-          <stop offset="0" style={{ stopColor: 'var(--vang-mai)' }} />
-          <stop offset="1" style={{ stopColor: 'var(--ngoc-reflet)' }} />
+          <stop offset="0" style={{ stopColor: 'var(--vang-sen)' }} />
+          <stop offset="1" style={{ stopColor: 'var(--vang-reflet)' }} />
         </linearGradient>
         {/*
           Halo : une copie floutée de la forme, posée sous l'original (feMerge).
@@ -91,14 +91,14 @@ export function LanternSymbols() {
         </filter>
 
         <g id="lantern">
-          <Frame fill="var(--vang-mai)" stroke="var(--vang-dat)" />
+          <Frame fill="var(--vang-sen)" stroke="var(--vang-sam)" />
           <ellipse {...BODY} filter="url(#lantern-halo)" style={{ fill: 'url(#lantern-light)' }} />
-          <Ribs stroke="var(--do-nep)" />
+          <Ribs stroke="var(--hong-dam)" />
         </g>
         <g id="lantern-lighting">
-          <Frame fill="var(--vang-mai)" stroke="var(--vang-dat)" />
-          <ellipse {...BODY} strokeWidth={0.9} style={{ fill: 'var(--do-sau)', stroke: 'var(--do-li-xi)' }} />
-          <Ribs stroke="var(--do-nep)" />
+          <Frame fill="var(--vang-sen)" stroke="var(--vang-sam)" />
+          <ellipse {...BODY} strokeWidth={0.9} style={{ fill: 'var(--xanh-sau)', stroke: 'var(--hong-sen)' }} />
+          <Ribs stroke="var(--hong-dam)" />
           <path d={FLAME} filter="url(#flame-halo)" style={{ fill: 'url(#flame-light)' }} />
         </g>
         <g id="lantern-unlit">

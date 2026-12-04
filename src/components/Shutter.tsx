@@ -13,7 +13,7 @@ export interface ShutterHandle {
 }
 
 /**
- * Le rideau de fer des boutiques de Saigon, avec son papier rouge de Tết.
+ * Le rideau de fer des boutiques de Saigon, avec son papier de Tết (aux couleurs du CV).
  * Il cache le changement de page : il descend, la page change derrière,
  * il remonte.
  *
@@ -58,7 +58,7 @@ export function Shutter({ ref }: { ref: Ref<ShutterHandle> }) {
       <div ref={panel} className={styles.panel}>
         <div className={styles.paper}>
           <div className={styles.paperContent}>
-            <LotusIcon id="lotus-red" size={64} />
+            <LotusIcon id="lotus-seal" size={64} />
             <p lang="vi" className={`display ${styles.name}`}>
               {IDENTITY.alias}
             </p>

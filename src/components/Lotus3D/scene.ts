@@ -8,7 +8,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { COLORS, SETTINGS } from './config';
 import { addLanterns } from './lanterns';
-import { createPetalTextures, createLeafTextures, createNoiseBump, createSpriteTexture } from './textures';
+import { createPetalTextures, createLeafTextures, createNoiseBump, createSpriteTexture, type LotusTextures } from './textures';
 import {
   createPetalGeometry,
   createReceptacleGeometry,
@@ -30,8 +30,13 @@ export interface LotusSceneOptions {
   lanterns?: boolean;
   /** Plafond de densité de pixels : 1,5 suffit en plein écran et soulage la carte graphique. */
   maxDpr?: number;
-  /** 'low' : sans ombres ni gouttes transparentes, reflet moins détaillé (téléphones, petites machines). */
+  /** 'low' : sans ombres, reflet et textures moins détaillés (téléphones, petites machines). */
   quality?: 'high' | 'low';
+  /**
+   * Textures du pétale et de la feuille déjà calculées (voir `loadLotusTextures`, dans un worker).
+   * Absentes : elles sont calculées ici, sur le fil principal (plus simple, mais la page se fige un instant).
+   */
+  textures?: LotusTextures;
 }
 
 export interface LotusSceneHandle {
@@ -40,6 +45,8 @@ export interface LotusSceneHandle {
   camera: THREE.PerspectiveCamera;
   /** Calcule et affiche une image. */
   render: () => void;
+  /** Résolue quand les shaders sont compilés et la première image dessinée : on peut montrer le canvas. */
+  ready: Promise<void>;
   /**
    * Mode scroll : p ∈ [0,1] = avancement dans la page,
    * shift = décalage horizontal du sujet (+ = vers la droite), en fraction de la largeur.
@@ -136,11 +143,14 @@ const WaterShader = {
 /** Crée la scène complète dans `canvas` et lance l'animation. */
 export function createLotusScene(
   canvas: HTMLCanvasElement,
-  { interactive = true, still = false, mode = 'orbit', lanterns = false, maxDpr = 2, quality = 'high' }: LotusSceneOptions = {},
+  { interactive = true, still = false, mode = 'orbit', lanterns = false, maxDpr = 2, quality = 'high', textures }: LotusSceneOptions = {},
 ): LotusSceneHandle {
   const reduce = still || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const high = quality === 'high';
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  // antialias: false : la scène est dessinée dans les images intermédiaires du post-traitement
+  // (EffectComposer, plus bas), puis recopiée à l'écran par un simple rectangle plein écran.
+  // L'anticrénelage de l'écran ne lisserait que ce rectangle : il coûtait de la mémoire pour rien.
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxDpr));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = SETTINGS.exposure;
@@ -194,7 +204,10 @@ export function createLotusScene(
   scene.add(glow);
 
   // ---------- Matériaux ----------
-  const petalTex = createPetalTextures();
+  // Textures fournies (calculées dans le worker) ou, à défaut, calculées ici. En qualité basse,
+  // demi-résolution : 4 fois moins de pixels à calculer et à envoyer à la carte graphique.
+  const texScale = high ? 1 : 0.5;
+  const petalTex = textures?.petal ?? createPetalTextures(texScale);
   const petalMat = new THREE.MeshPhysicalMaterial({
     map: petalTex.map,
     bumpMap: petalTex.bumpMap,
@@ -216,7 +229,7 @@ export function createLotusScene(
   const antherMat = new THREE.MeshStandardMaterial({ color: COLORS.anther, roughness: 0.5, emissive: COLORS.anther, emissiveIntensity: 0.05 });
   const tipMat = new THREE.MeshStandardMaterial({ color: COLORS.appendage, roughness: 0.6 });
   const stemMat = new THREE.MeshStandardMaterial({ color: COLORS.stem, roughness: 0.55, bumpMap: noiseBump, bumpScale: 2 });
-  const leafTex = createLeafTextures();
+  const leafTex = textures?.leaf ?? createLeafTextures(texScale);
   const leafMat = new THREE.MeshPhysicalMaterial({
     map: leafTex.map,
     bumpMap: leafTex.bumpMap,
@@ -228,10 +241,10 @@ export function createLotusScene(
     side: THREE.DoubleSide,
   });
   addTranslucency(leafMat, 0.12);
-  // Gouttes : vraie réfraction (transmission) en qualité haute, simple bille brillante sinon.
-  const dropMat: THREE.Material = high
-    ? new THREE.MeshPhysicalMaterial({ color: '#ffffff', transmission: 1, roughness: 0.03, ior: 1.33, thickness: 0.05, specularIntensity: 1, envMapIntensity: 1.5 })
-    : new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.45 });
+  // Gouttes : une bille brillante et translucide. Pas de vraie réfraction (`transmission`) :
+  // pour quelques gouttes de 2 ou 3 pixels, elle obligeait three.js à redessiner TOUTE la scène
+  // une fois de plus à chaque image (et une autre fois dans le reflet de l'eau).
+  const dropMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.45 });
 
   // ---------- La fleur ----------
   const flower = new THREE.Group();
@@ -507,19 +520,40 @@ export function createLotusScene(
     composer.render();
     if (!reduce) raf = requestAnimationFrame(tick);
   }
-  tick();
+
+  // ---------- Premier rendu, sans figer la page ----------
+  // Au premier render(), le navigateur compile tous les shaders (petits programmes de la carte
+  // graphique) d'un coup : plusieurs centaines de ms pendant lesquelles la page ne répond plus.
+  // compileAsync les prépare à l'avance, en parallèle quand le navigateur le permet
+  // (extension KHR_parallel_shader_compile) ; on ne dessine qu'une fois tout prêt.
+  // La scène est dessinée dans une image intermédiaire du composer, pas à l'écran : on vise
+  // cette même cible pendant la compilation, sinon les shaders préparés ne seraient pas les bons.
+  let started = false;
+  let disposed = false;
+  renderer.setRenderTarget(composer.readBuffer);
+  const compiling = renderer.compileAsync(scene, camera);
+  renderer.setRenderTarget(null);
+  const ready = compiling
+    .catch(() => undefined) // échec improbable : le premier render() compilera, comme avant
+    .then(() => {
+      if (disposed) return;
+      started = true;
+      tick();
+    });
 
   return {
     renderer,
     scene,
     camera,
     render: tick,
+    ready,
     setScroll(p, shift = 0) {
       view.p = p;
       view.shift = shift;
-      if (reduce) tick(); // sans animation continue, on redessine à la demande
+      if (reduce && started) tick(); // sans animation continue, on redessine à la demande
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
       controls?.dispose();
