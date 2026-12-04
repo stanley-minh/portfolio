@@ -6,24 +6,26 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# DROITS du jeton temporaire que GitHub donne au workflow :
-# le strict minimum (principe du moindre privilège)
-permissions:
-  contents: read # lire le code
-  pages: write # publier sur Pages
-  id-token: write # prouver à Pages que c'est bien ce dépôt qui publie (OIDC)
+# DROITS du jeton temporaire que GitHub donne au workflow : aucun par défaut,
+# chaque job reçoit le strict minimum dont il a besoin (principe du moindre privilège).
+permissions: {}
 
 # Un seul déploiement à la fois : deux pushes rapprochés ne se marchent pas dessus
 concurrency:
   group: pages
   cancel-in-progress: false
 
+# DEUX JOBS, comme le modèle officiel de GitHub :
+# - build construit le site et envoie l'archive dist/ ;
+# - deploy, qui attend la fin de build (needs), la publie.
+# Pourquoi pas un seul job ? deploy-pages interroge l'API juste après l'envoi de l'archive,
+# et cette API met parfois un instant à la voir (« No artifacts named github-pages »).
+# Entre deux jobs, l'archive a toujours eu le temps d'apparaître.
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest # une machine Linux neuve, jetée après le job
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }} # le lien s'affiche dans l'onglet Actions
+    permissions:
+      contents: read # lire le code
     steps:
       - uses: actions/checkout@v7 # 1. récupère le code
 
@@ -44,5 +46,15 @@ jobs:
         with:
           path: ./dist
 
+  deploy:
+    needs: build # 7. ne démarre que si build a réussi
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write # publier sur Pages
+      id-token: write # prouver à Pages que c'est bien ce dépôt qui publie (OIDC)
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }} # le lien s'affiche dans l'onglet Actions
+    steps:
       - id: deployment
-        uses: actions/deploy-pages@v5 # 7. publie
+        uses: actions/deploy-pages@v5 # 8. publie l'archive envoyée par build
