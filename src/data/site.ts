@@ -31,6 +31,11 @@ export const CONTACT = {
    * Un chemin absolu `/cv.pdf` donnerait une 404 sur GitHub Pages.
    */
   cv: `${import.meta.env.BASE_URL}cv.pdf`,
+  /**
+   * Nom du fichier enregistré chez le visiteur (valeur de l'attribut `download`).
+   * Sans lui, le recruteur reçoit un « cv.pdf » perdu parmi les autres CV de sa journée.
+   */
+  cvFileName: 'CV_Stanley_Coute_Developpeur_Full_Stack.pdf',
 } as const;
 
 /** Affiche une URL sans « https:// » ni « www. », plus lisible dans un texte. */

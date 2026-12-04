@@ -46,7 +46,7 @@ export function Header({ isHome, onGoHome, onBack }: HeaderProps) {
               <span className={styles.label}>Retour aux projets</span>
             </button>
           )}
-          <a href={CONTACT.cv} className={`btn btn--dark ${styles.iconBtn}`} download>
+          <a href={CONTACT.cv} className={`btn btn--dark ${styles.iconBtn}`} download={CONTACT.cvFileName}>
             <DownloadIcon />
             <span className={styles.label}>Télécharger le CV</span>
           </a>

@@ -47,7 +47,7 @@ export function Contact() {
               </li>
               {/* L'action principale de la carte : bouton plein, comme dans l'en-tête. */}
               <li>
-                <a href={CONTACT.cv} className={`btn btn--dark ${styles.link} ${styles.cv}`} download>
+                <a href={CONTACT.cv} className={`btn btn--dark ${styles.link} ${styles.cv}`} download={CONTACT.cvFileName}>
                   <DownloadIcon />
                   Télécharger le CV (PDF)
                 </a>
