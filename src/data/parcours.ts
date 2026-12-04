@@ -58,9 +58,9 @@ export const STEPS: Step[] = [
   },
   {
     date: '2026',
-    title: 'Titre professionnel DWWM, en alternance',
-    place: 'Studi',
-    text: `Développeur web et web mobile, niveau bac+2. Je recherche une entreprise d’accueil à ${ALTERNANCE.city}, ${ALTERNANCE.start}, au rythme de ${ALTERNANCE.rhythm}.`,
+    title: `${ALTERNANCE.program}, en alternance`,
+    place: `${ALTERNANCE.school} · ${ALTERNANCE.title}`,
+    text: `Le titre de Développeur web et web mobile, niveau bac+2. Je recherche une entreprise d’accueil à ${ALTERNANCE.city}, ${ALTERNANCE.start}, avec un ${ALTERNANCE.schedule}.`,
     status: 'now',
     skills: ['React', 'Node.js', 'PHP', 'SQL'],
     vi: 'Đang học',

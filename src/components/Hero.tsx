@@ -36,8 +36,9 @@ export function Hero() {
             <span className={styles.availabilityDot} aria-hidden="true" />
             <span>
               {/* L'espace après <strong> sépare les deux phrases pour les lecteurs d'écran. */}
-              <strong className={styles.availabilityTitle}>Je cherche une alternance {ALTERNANCE.diploma}</strong>{' '}
-              À {ALTERNANCE.city}, {ALTERNANCE.start}, au rythme de {ALTERNANCE.rhythm}.
+              <strong className={styles.availabilityTitle}>Je cherche une alternance</strong>{' '}
+              À {ALTERNANCE.city}, {ALTERNANCE.start}, {ALTERNANCE.schedule}. {ALTERNANCE.program} ({ALTERNANCE.school},{' '}
+              {ALTERNANCE.title}).
             </span>
           </p>
           <p className={styles.hook}>
