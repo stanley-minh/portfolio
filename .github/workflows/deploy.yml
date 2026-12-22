@@ -38,7 +38,7 @@ jobs:
 
       - run: npm run lint # 4. si le lint échoue, on ne déploie pas
 
-      - run: npm run build # 5. tsc + vite build → dist/
+      - run: npm run build # 5. vite build → dist/
 
       - uses: actions/configure-pages@v6
 
