@@ -2,60 +2,45 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
+    <!-- Anciens liens partagés (#projets, étude de cas) : ils mènent maintenant à la réalisation. -->
+    <script>
+      if (/^#\/?projets/.test(location.hash)) history.replaceState(null, '', '#realisation');
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Stanley Coute, alias Phước Lan, développeur web full-stack en formation (Graduate Studi, titre DWWM), en recherche d'alternance à Toulouse : parcours, projets et contact."
-    />
-    <meta name="theme-color" content="#0F172A" />
-    <title>Stanley Coute (Phước Lan) · Développeur web full-stack</title>
+    <meta name="description" content="Stanley Coute, alias Phước Lan, développeur full stack à Toulouse : sites vitrines, vente en ligne et applications internes pour les entreprises." />
+    <meta name="theme-color" content="#08122c" />
+    <title>Stanley Coute (Phước Lan), développeur full stack à Toulouse</title>
     <link rel="canonical" href="https://stanley-minh.github.io/portfolio/" />
-
-    <!--
-      Aperçu social (Open Graph) : ce que LinkedIn, Slack, Discord… affichent quand on partage le lien.
-      Les URL doivent être ABSOLUES : le robot qui lit cette page ne connaît pas l'adresse du site.
-      Image : public/og-image.png (1200×630), exportée depuis .github/assets/og-image.svg.
-    -->
+    <!-- Aperçu social : les adresses doivent être absolues. Image : public/apercu.jpg (1200×630). -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_FR" />
-    <meta property="og:site_name" content="Stanley Coute · Portfolio" />
+    <meta property="og:site_name" content="Stanley Coute" />
     <meta property="og:url" content="https://stanley-minh.github.io/portfolio/" />
-    <meta property="og:title" content="Stanley Coute (Phước Lan) · Développeur web full-stack" />
-    <meta
-      property="og:description"
-      content="Développeur web full-stack en formation : parcours, projets et contact. En recherche d'alternance."
-    />
-    <meta property="og:image" content="https://stanley-minh.github.io/portfolio/og-image.png" />
+    <meta property="og:title" content="Stanley Coute (Phước Lan), développeur full stack à Toulouse" />
+    <meta property="og:description" content="Je crée des sites et des applications pour les entreprises." />
+    <meta property="og:image" content="https://stanley-minh.github.io/portfolio/apercu.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Stanley Coute, alias Phước Lan, développeur web full-stack en formation. Bannière bleu nuit avec un lotus rose et or au-dessus de l'eau, entouré de lanternes." />
-    <!-- X (Twitter) lit les balises og:*, mais il lui faut ce réglage pour afficher la grande image. -->
+    <meta property="og:image:alt" content="Un lotus rose éclairé par une flamme, sur une rivière de nuit bordée de lanternes, avec le nom Stanley Coute." />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="/src/accueil/accueil.css" />
   </head>
   <body>
-    <!--
-      Sans JavaScript (bloqué, ou outil qui lit la page sans l'exécuter), React n'affiche rien :
-      ce bloc donne l'essentiel. Les infos d'alternance doublent ALTERNANCE (src/data/site.ts).
-      Le CSS du site est chargé par une balise <link>, il s'applique donc aussi ici.
-    -->
-    <noscript>
-      <main class="wrap" style="padding-block: 48px">
-        <h1>Stanley Coute (Phước Lan)</h1>
-        <p>Développeur web full-stack en formation.</p>
-        <p>
-          <strong>Je cherche une alternance</strong> à Toulouse, dès maintenant, planning adaptable :
-          Graduate Développeur web full stack (Studi, titre DWWM, RNCP niveau 5).
-        </p>
-        <ul>
-          <li><a href="mailto:coutestanley@gmail.com">coutestanley@gmail.com</a></li>
-          <li><a href="%BASE_URL%cv.pdf" download="CV_Stanley_Coute_Developpeur_Full_Stack.pdf">Télécharger le CV (PDF)</a></li>
-          <li><a href="https://github.com/stanley-minh">GitHub</a> · <a href="https://www.linkedin.com/in/stancte">LinkedIn</a></li>
-        </ul>
-        <p>Activez JavaScript pour voir le site complet&nbsp;: parcours, projets et étude de cas.</p>
-      </main>
-    </noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+<div class="bg"></div><canvas id="gl" aria-hidden="true"></canvas>
+<header class="top"><a href="#accueil" data-go="0">Stanley Coute</a><nav aria-label="Principal"><a href="#services">Services</a><a href="#realisation">Réalisation</a><a href="#contact">Contact</a></nav></header>
+<main id="accueil" tabindex="-1">
+<section class="st hero"><div class="pin"><div class="tx"><h1>Stanley Coute</h1><p class="al">alias <span lang="vi">Phước Lan</span></p><p class="ld">Développeur full stack. Je crée des sites et des applications pour les entreprises.</p></div></div></section>
+<section class="st"><div class="pin"><div class="tx"><h2 lang="vi">Ân điển</h2><p>C’est le mot vietnamien pour la grâce : une faveur qu’on reçoit sans l’avoir méritée. Je crois qu’elle vient de Dieu, et qu’elle m’est arrivée à travers des personnes. À mon tour de la transmettre.</p></div></div></section>
+<section class="st"><div class="pin"><div class="tx"><h2>Grâce à mes origines vietnamiennes</h2><p class="pv" lang="vi">Uống nước nhớ nguồn</p><p>« Quand tu bois de l’eau, souviens-toi de la source. »</p><p>J’ai appris à me souvenir d’où vient ce que je reçois, et à remercier ceux qui me l’ont transmis. Comme le lotus, qui pousse dans la vase sans en prendre l’odeur, j’ai appris qu’on peut grandir dans n’importe quel terrain en restant fidèle à ce qu’on est.</p></div></div></section>
+<section class="st"><div class="pin"><div class="tx"><h2>Grâce au basket</h2><p>Sur un terrain, on apprend à jouer pour l’équipe, à rater puis à recommencer, et à écouter ceux qui ont plus d’expérience.</p></div></div></section>
+<section class="st"><div class="pin"><div class="tx"><h2>Grâce à mes proches</h2><p>Ils m’ont beaucoup transmis, sans rien attendre en retour. J’ai envie de faire pareil.</p></div></div></section>
+<section class="st"><div class="pin"><div class="tx"><h2>Le monde à découvrir</h2><p>Je ne connais pas encore ces pays. Je veux parcourir le monde pour travailler et apprendre de chacun.</p><ul class="pl"><li>Vietnam</li><li>Japon</li><li>Corée du Sud</li><li>États-Unis</li><li>Et bien d’autres</li></ul></div></div></section>
+<section class="st"><div class="pin"><div class="tx"><h2>À mon tour</h2><p>Je veux créer énormément de choses en m’inspirant du monde entier, et les mettre au service des autres. Je commence par des sites et des applications pour les entreprises.</p></div></div></section>
+<section class="wide svx" id="services" tabindex="-1"><h2>Ce que je fais pour vous</h2><ul class="sv"><li><h3>Sites vitrines</h3><p>Votre activité présentée clairement, sur téléphone comme sur ordinateur.</p></li><li><h3>Vente en ligne</h3><p>Vos clients commandent et paient depuis leur téléphone.</p></li><li><h3>Applications internes</h3><p>Un outil fait pour votre équipe, à la place des tableurs qui circulent par e‑mail.</p></li></ul></section>
+<section class="wide pj" id="realisation" tabindex="-1"><div class="g"><div class="shot"><img src="/accueil/recap.webp" width="1600" height="1031" loading="lazy" alt="Expense Tracker sur ordinateur : la liste des dépenses du mois"><img class="ph" src="/accueil/mobile.webp" width="600" height="1298" loading="lazy" alt="Expense Tracker sur téléphone"></div><div><h2>Ma première réalisation</h2><p class="ld">Une association de Toulouse suit ses dépenses dans un tableur. J’ai conçu et développé Expense Tracker pour le remplacer. C’est un prototype.</p><a class="btn" href="https://github.com/stanley-minh/Expense-Tracker">Voir le code</a><small>Captures de l’application, avec des données fictives.</small></div></div></section>
+<section class="wide ct" id="contact" tabindex="-1"><div><h2>Parlons de votre projet</h2><div class="m"><button class="btn" id="cp">Copier mon adresse</button><a class="co" href="mailto:stanley.bullet.pro@gmail.com">stanley.bullet.pro@gmail.com</a></div><p class="rc">Vous recrutez ? Je cherche aussi une alternance de développeur full stack à Toulouse, dès maintenant. <a href="https://www.linkedin.com/in/stancte">Mon profil LinkedIn</a></p></div></section>
+</main>
+    <script type="module" src="/src/accueil/page.js"></script>
   </body>
 </html>

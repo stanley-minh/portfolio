@@ -34,4 +34,4 @@ jobs:
 
       - run: npm run lint
 
-      - run: npm run build # tsc -b (types) puis vite build
+      - run: npm run build # vite build → dist/

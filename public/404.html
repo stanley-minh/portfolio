@@ -2,7 +2,7 @@
 <!--
   Page 404 : GitHub Pages la sert pour toute adresse inconnue sous /portfolio/.
   Copiée telle quelle depuis public/ (Vite ne la transforme pas) : chemins écrits en dur,
-  styles intégrés, aucune dépendance au build. Couleurs : la palette du CV (src/styles/tokens.css).
+  styles intégrés, aucune dépendance au build. Couleurs : celles du site (src/accueil/accueil.css).
 -->
 <html lang="fr">
   <head>
@@ -19,14 +19,14 @@
         margin: 0;
         padding: 24px;
         box-sizing: border-box;
-        background: #0f172a; /* --muc */
-        color: #f1f5f9; /* --suong, 16,3:1 */
+        background: #08122c;
+        color: #fff4e0;
         font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
         text-align: center;
       }
       h1 {
         margin: 16px 0 8px;
-        color: #f5c2d0; /* --hong-nhat, 11,5:1 */
+        color: #ffcf73;
         font-size: clamp(3rem, 12vw, 6rem);
         line-height: 1;
       }
@@ -37,17 +37,17 @@
       a {
         display: inline-block;
         padding: 14px 28px;
-        border-radius: 999px;
-        background: #f5c2d0; /* --hong-nhat */
-        color: #0f172a; /* --muc, 11,5:1 */
+        border-radius: 6px;
+        background: #ffcf73;
+        color: #1a1230;
         font-weight: 600;
         text-decoration: none;
       }
       a:hover {
-        background: #f8dde4; /* --hong-phan */
+        background: #ffe0a0;
       }
       a:focus-visible {
-        outline: 3px solid #f1f5f9;
+        outline: 3px solid #fff4e0;
         outline-offset: 3px;
       }
     </style>
